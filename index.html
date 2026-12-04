@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en" class="light">
+<html lang="fr" class="light">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SurgTrack — Surgical Knowledge, CRO &amp; Skills Tracker</title>
+  <title>SurgTrack — Compétences Chirurgicales, Carnet &amp; CRO</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -103,10 +103,10 @@
           <i data-lucide="moon" class="w-4 h-4 dark:hidden"></i>
           <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
         </button>
-        <button id="btn-data" type="button" title="Backup, PDF & Incision Import" class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 transition">
+        <button id="btn-data" type="button" title="Backup, PDF & Importer Incision" class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 transition">
           <i data-lucide="database" class="w-4 h-4"></i>
         </button>
-        <button id="btn-quick-log-top" type="button" title="15-Second Post-OR Quick Log" class="px-2.5 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-semibold shadow-sm flex items-center gap-1 transition">
+        <button id="btn-quick-log-top" type="button" title="Ajout Rapide Post-Bloc (15s)" class="px-2.5 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-semibold shadow-sm flex items-center gap-1 transition">
           <i data-lucide="zap" class="w-3.5 h-3.5"></i>
           <span class="hidden sm:inline" data-i18n="btn_quick_log">Quick Log</span>
         </button>
@@ -156,7 +156,7 @@
           <div class="space-y-1">
             <span class="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400" data-i18n="kpi_overall_skill">Overall Skill Progression</span>
             <div id="kpi-overall-pct" class="text-3xl font-extrabold text-slate-900 dark:text-white">0%</div>
-            <p id="kpi-overall-sub" class="text-xs text-emerald-600 dark:text-emerald-400 font-medium">Across tracked skills</p>
+            <p id="kpi-overall-sub" class="text-xs text-emerald-600 dark:text-emerald-400 font-medium">Sur les gestes suivis</p>
           </div>
           <div class="relative w-16 h-16 shrink-0">
             <svg class="w-16 h-16 -rotate-90" viewBox="0 0 64 64">
@@ -178,7 +178,7 @@
           </div>
           <div class="mt-2 flex items-baseline gap-2">
             <span id="kpi-total-cases" class="text-3xl font-extrabold text-slate-900 dark:text-white">0</span>
-            <span id="kpi-total-hours" class="text-xs font-medium text-slate-500 dark:text-slate-400">0h OR time</span>
+            <span id="kpi-total-hours" class="text-xs font-medium text-slate-500 dark:text-slate-400">0h de bloc</span>
           </div>
           <div id="kpi-role-pills" class="mt-3 flex flex-wrap gap-1.5 text-[11px] font-semibold"></div>
         </div>
@@ -229,29 +229,29 @@
         <button type="button" data-jump="cro" class="p-3.5 rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white text-left shadow-sm hover:opacity-95 transition flex items-center gap-3">
           <div class="w-9 h-9 rounded-xl bg-white/15 flex items-center justify-center shrink-0"><i data-lucide="sparkles" class="w-5 h-5"></i></div>
           <div class="min-w-0">
-            <div class="text-xs font-bold truncate">AI CRO &amp; Fiche</div>
-            <div class="text-[11px] text-blue-100 truncate">Generate post-op report</div>
+            <div class="text-xs font-bold truncate">CRO &amp; Fiche IA</div>
+            <div class="text-[11px] text-blue-100 truncate">Générer un compte rendu</div>
           </div>
         </button>
         <button type="button" id="btn-dash-quicklog" class="p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-teal-400 text-left shadow-sm transition flex items-center gap-3">
           <div class="w-9 h-9 rounded-xl bg-teal-50 dark:bg-teal-950/60 text-teal-600 dark:text-teal-400 flex items-center justify-center shrink-0"><i data-lucide="zap" class="w-5 h-5"></i></div>
           <div class="min-w-0">
-            <div class="text-xs font-bold text-slate-900 dark:text-white truncate">15s Quick Log</div>
-            <div class="text-[11px] text-slate-500 truncate">Post-OR + auto-sync</div>
+            <div class="text-xs font-bold text-slate-900 dark:text-white truncate">Ajout Rapide 15s</div>
+            <div class="text-[11px] text-slate-500 truncate">Post-bloc + synchro</div>
           </div>
         </button>
         <button type="button" id="btn-dash-lab" class="p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-purple-400 text-left shadow-sm transition flex items-center gap-3">
           <div class="w-9 h-9 rounded-xl bg-purple-50 dark:bg-purple-950/60 text-purple-600 dark:text-purple-400 flex items-center justify-center shrink-0"><i data-lucide="timer" class="w-5 h-5"></i></div>
           <div class="min-w-0">
-            <div class="text-xs font-bold text-slate-900 dark:text-white truncate">Dry Lab Timer</div>
-            <div class="text-[11px] text-slate-500 truncate">Lap &amp; knot drills</div>
+            <div class="text-xs font-bold text-slate-900 dark:text-white truncate">Chrono Dry Lab</div>
+            <div class="text-[11px] text-slate-500 truncate">Sutures &amp; nœuds coelio</div>
           </div>
         </button>
         <button type="button" id="btn-dash-pdf" class="p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-400 text-left shadow-sm transition flex items-center gap-3">
           <div class="w-9 h-9 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0"><i data-lucide="printer" class="w-5 h-5"></i></div>
           <div class="min-w-0">
             <div class="text-xs font-bold text-slate-900 dark:text-white truncate">Carnet de Stage</div>
-            <div class="text-[11px] text-slate-500 truncate">Printable PDF dossier</div>
+            <div class="text-[11px] text-slate-500 truncate">Dossier PDF imprimable</div>
           </div>
         </button>
       </div>
@@ -336,7 +336,7 @@
         </div>
         <div class="flex flex-wrap items-center gap-2 shrink-0">
           <button id="btn-import-incision-log" type="button" class="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-semibold flex items-center gap-1.5 transition">
-            <i data-lucide="arrow-down-to-line" class="w-4 h-4 text-blue-600"></i>Incision Import
+            <i data-lucide="arrow-down-to-line" class="w-4 h-4 text-blue-600"></i>Importer Incision
           </button>
           <button id="btn-print-carnet-log" type="button" class="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-semibold flex items-center gap-1.5 transition">
             <i data-lucide="printer" class="w-4 h-4 text-teal-600"></i>Carnet PDF
@@ -351,25 +351,25 @@
       <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
         <div class="lg:col-span-2 relative">
           <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
-          <input id="log-search" type="text" placeholder="Search procedure, technique, Zwisch, senior..." class="w-full pl-9 pr-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          <input id="log-search" type="text" placeholder="Rechercher intervention, patient, technique, Zwisch, senior..." class="w-full pl-9 pr-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500" />
         </div>
         <select id="log-filter-specialty" class="px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500">
-          <option value="all">All Specialties</option>
+          <option value="all">Toutes les Spécialités</option>
         </select>
         <select id="log-filter-role" class="px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500">
-          <option value="all">All Roles</option>
-          <option value="Performed">Performed</option>
-          <option value="Assisted">Assisted</option>
-          <option value="Observed">Observed</option>
-          <option value="Practiced">Practiced (Lab/Sim)</option>
+          <option value="all">Tous les Rôles</option>
+          <option value="Performed">Opérateur (Performed)</option>
+          <option value="Assisted">Aide (Assisted)</option>
+          <option value="Observed">Observé (Observed)</option>
+          <option value="Practiced">Simulation / Dry Lab</option>
         </select>
         <select id="log-filter-approach" class="px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500">
-          <option value="all">All Approaches</option>
-          <option value="Laparoscopic">Laparoscopic</option>
-          <option value="Open">Open</option>
-          <option value="Converted">Converted (Lap→Open)</option>
-          <option value="Endoscopic">Endoscopic</option>
-          <option value="Robotic">Robotic</option>
+          <option value="all">Toutes les Voies d’abord</option>
+          <option value="Laparoscopic">Coelioscopie</option>
+          <option value="Open">Laparotomie / Ouvert</option>
+          <option value="Converted">Conversion (Coelio→Ouvert)</option>
+          <option value="Endoscopic">Endoscopie</option>
+          <option value="Robotic">Robotique</option>
           <option value="Simulation">Dry Lab / Simulation</option>
         </select>
       </div>
@@ -392,7 +392,7 @@
           </div>
           <button id="btn-api-settings" type="button" class="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-semibold flex items-center gap-1.5 transition">
             <i data-lucide="key-round" class="w-4 h-4 text-amber-500"></i>
-            <span id="api-key-status-label">Set Gemini API Key</span>
+            <span id="api-key-status-label">Clé API Gemini</span>
           </button>
         </div>
       </div>
@@ -412,8 +412,8 @@
 
           <div class="space-y-3">
             <div>
-              <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Surgery / Procedure Name *</label>
-              <input id="ai-surgery-name" type="text" list="procedure-suggestions" placeholder="e.g., Appendicectomie coelioscopique, Cholécystectomie..." class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Nom de l’Intervention *</label>
+              <input id="ai-surgery-name" type="text" list="procedure-suggestions" placeholder="ex : Appendicectomie coelioscopique, Cholécystectomie..." class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500" />
               <div class="flex flex-wrap gap-1.5 mt-2">
                 <button type="button" data-ai-chip="KC du Sein (Mastectomie / Tumorectomie + Curage)" class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 hover:bg-blue-50 dark:hover:bg-blue-950 text-[11px] font-medium text-slate-600 dark:text-slate-300">KC du Sein</button>
                 <button type="button" data-ai-chip="Thyroïdectomie / Totalisation" class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 hover:bg-blue-50 dark:hover:bg-blue-950 text-[11px] font-medium text-slate-600 dark:text-slate-300">Thyroïdectomie</button>
@@ -431,7 +431,7 @@
 
             <div class="grid grid-cols-2 gap-3">
               <div>
-                <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Approach</label>
+                <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Voie d’abord</label>
                 <select id="ai-approach" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
                   <option value="Laparoscopic">Laparoscopic (Coelio)</option>
                   <option value="Open">Open (Laparotomie)</option>
@@ -439,7 +439,7 @@
                 </select>
               </div>
               <div>
-                <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Output Language</label>
+                <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Langue du document</label>
                 <select id="ai-lang" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
                   <option value="fr">Français (CRO Hospitalier)</option>
                   <option value="en">English (Operative Note)</option>
@@ -449,32 +449,32 @@
 
             <div class="grid grid-cols-2 gap-3">
               <div>
-                <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Context / Urgency</label>
+                <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Contexte / Urgence</label>
                 <select id="ai-urgency" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
                   <option value="Urgence / Garde">Urgence / Garde</option>
                   <option value="Chirurgie réglée">Elective / Réglée</option>
                 </select>
               </div>
               <div>
-                <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Drainage / Closure</label>
-                <input id="ai-drain" type="text" placeholder="e.g., Redon FSD, Vicryl 1" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800" />
+                <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Drainage / Fermeture</label>
+                <input id="ai-drain" type="text" placeholder="ex : Redon FSD, Vicryl 1" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800" />
               </div>
             </div>
 
             <div>
               <div class="flex items-center justify-between mb-1">
-                <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300">Key Findings &amp; Operative Details (Anonymized)</label>
+                <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300">Constatations &amp; Détails Per-Opératoires (Anonymisés)</label>
                 <button type="button" id="btn-voice-ai" class="text-[11px] font-semibold text-blue-600 dark:text-blue-400 hover:underline flex items-center gap-1">
-                  <i data-lucide="mic" class="w-3.5 h-3.5"></i>Dictate
+                  <i data-lucide="mic" class="w-3.5 h-3.5"></i>Dicter
                 </button>
               </div>
               <textarea id="ai-details" rows="4" placeholder="e.g., Appendice rétro-caecal phlegmoneux, pas de perforation, lame liquidienne réactionnelle, méso coagulé au bipolaire, base liée par double endoloop, lavage sérum tiède..." class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
-              <p class="text-[11px] text-slate-400 mt-1">Keep patient names/IDs out of notes. Uses your Gemini API key if set, or instant structured surgical template offline.</p>
+              <p class="text-[11px] text-slate-400 mt-1">N’indiquez aucun nom/IPP dans les notes IA. Utilise votre clé Gemini ou un modèle chirurgical hors-ligne.</p>
             </div>
 
             <button id="btn-generate-ai" type="button" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white text-sm font-semibold shadow-sm flex items-center justify-center gap-2 transition">
               <i data-lucide="sparkles" class="w-4 h-4"></i>
-              <span id="btn-generate-ai-text">Generate Rapport de Bloc</span>
+              <span id="btn-generate-ai-text">Générer le Rapport de Bloc (CRO)</span>
             </button>
           </div>
         </div>
@@ -483,32 +483,32 @@
         <div class="lg:col-span-7 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm flex flex-col justify-between gap-3">
           <div class="flex items-center justify-between gap-2 flex-wrap">
             <div>
-              <h3 class="text-sm font-bold text-slate-900 dark:text-white" id="ai-output-heading">Generated Document Preview</h3>
-              <p id="ai-output-meta" class="text-xs text-slate-500 dark:text-slate-400">Edit freely before saving to your CRO Library or Fiches Atlas.</p>
+              <h3 class="text-sm font-bold text-slate-900 dark:text-white" id="ai-output-heading">Aperçu du Document Généré</h3>
+              <p id="ai-output-meta" class="text-xs text-slate-500 dark:text-slate-400">Modifiez librement avant d’enregistrer dans votre bibliothèque CRO ou vos Fiches.</p>
             </div>
             <div class="flex items-center gap-1.5">
               <button id="btn-copy-cro" type="button" class="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 flex items-center gap-1">
-                <i data-lucide="copy" class="w-3.5 h-3.5"></i>Copy
+                <i data-lucide="copy" class="w-3.5 h-3.5"></i>Copier
               </button>
               <button id="btn-print-single-cro" type="button" class="px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800 flex items-center gap-1">
-                <i data-lucide="printer" class="w-3.5 h-3.5"></i>Print
+                <i data-lucide="printer" class="w-3.5 h-3.5"></i>Imprimer
               </button>
             </div>
           </div>
 
-          <textarea id="ai-output-text" rows="13" placeholder="Your structured Rapport de Bloc (CRO) or Fiche Opératoire will appear here..." class="w-full flex-1 px-4 py-3 text-xs sm:text-sm font-mono leading-relaxed rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
+          <textarea id="ai-output-text" rows="13" placeholder="Votre Rapport de Bloc (CRO) ou Fiche Opératoire structuré apparaîtra ici..." class="w-full flex-1 px-4 py-3 text-xs sm:text-sm font-mono leading-relaxed rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-blue-500"></textarea>
 
           <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 dark:border-slate-800">
             <div class="flex flex-wrap gap-2">
               <button id="btn-save-cro-lib" type="button" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold flex items-center gap-1.5 shadow-sm transition">
-                <i data-lucide="bookmark-plus" class="w-4 h-4"></i>Save to CRO Library
+                <i data-lucide="bookmark-plus" class="w-4 h-4"></i>Enregistrer dans Mes CRO
               </button>
               <button id="btn-save-fiche-atlas" type="button" class="px-3.5 py-2 rounded-xl bg-teal-50 dark:bg-teal-950/60 text-teal-700 dark:text-teal-300 hover:bg-teal-100 dark:hover:bg-teal-900/60 text-xs font-semibold flex items-center gap-1.5 transition">
-                <i data-lucide="layers" class="w-4 h-4"></i>Save to Fiches Atlas
+                <i data-lucide="layers" class="w-4 h-4"></i>Ajouter aux Fiches
               </button>
             </div>
             <button id="btn-cro-to-logbook" type="button" class="px-3.5 py-2 rounded-xl border border-blue-200 dark:border-blue-800 text-blue-700 dark:text-blue-300 hover:bg-blue-50 dark:hover:bg-blue-950/50 text-xs font-semibold flex items-center gap-1.5 transition">
-              <i data-lucide="plus-circle" class="w-4 h-4"></i>Log in Logbook
+              <i data-lucide="plus-circle" class="w-4 h-4"></i>Ajouter au Carnet
             </button>
           </div>
         </div>
@@ -518,13 +518,13 @@
       <div class="space-y-4">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <h3 class="text-lg font-bold text-slate-900 dark:text-white">Rapports de Bloc (CRO) Library by Surgery Type</h3>
-            <p class="text-xs text-slate-500 dark:text-slate-400">Your personal repository of operative reports and templates organized by procedure.</p>
+            <h3 class="text-lg font-bold text-slate-900 dark:text-white">Mes Rapports de Bloc (CRO) classés par Chirurgie</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Votre répertoire personnel de comptes rendus opératoires classés par type d’intervention.</p>
           </div>
           <div class="flex items-center gap-2">
-            <input id="cro-lib-search" type="text" placeholder="Search CROs..." class="px-3 py-1.5 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            <input id="cro-lib-search" type="text" placeholder="Rechercher un CRO..." class="px-3 py-1.5 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500" />
             <select id="cro-lib-type-filter" class="px-3 py-1.5 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500">
-              <option value="all">All Surgery Types</option>
+              <option value="all">Toutes les chirurgies</option>
             </select>
           </div>
         </div>
@@ -567,8 +567,8 @@
         </div>
         <div class="flex items-center gap-2 shrink-0">
           <div class="inline-flex rounded-xl bg-slate-200/70 dark:bg-slate-800 p-1">
-            <button type="button" data-skills-sub="matrix" class="skills-sub-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition">Competencies</button>
-            <button type="button" data-skills-sub="lab" class="skills-sub-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition">Dry Lab Timer</button>
+            <button type="button" data-skills-sub="matrix" class="skills-sub-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition">Compétences</button>
+            <button type="button" data-skills-sub="lab" class="skills-sub-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition">Chrono Dry Lab</button>
           </div>
           <button id="btn-new-skill" type="button" class="px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold shadow-sm flex items-center gap-1.5 transition">
             <i data-lucide="plus" class="w-4 h-4"></i><span data-i18n="btn_add_skill">Add Skill</span>
@@ -579,11 +579,11 @@
       <!-- Sub-view A: Competency Matrix -->
       <div id="skills-sub-matrix" class="space-y-4">
         <div class="flex flex-wrap items-center gap-2" id="skill-filter-bar">
-          <button type="button" data-skill-filter="all" class="skill-filter-btn px-3 py-1.5 rounded-full text-xs font-semibold transition">All</button>
-          <button type="button" data-skill-filter="Beginner" class="skill-filter-btn px-3 py-1.5 rounded-full text-xs font-semibold transition">Beginner</button>
-          <button type="button" data-skill-filter="Developing" class="skill-filter-btn px-3 py-1.5 rounded-full text-xs font-semibold transition">Developing</button>
-          <button type="button" data-skill-filter="Proficient" class="skill-filter-btn px-3 py-1.5 rounded-full text-xs font-semibold transition">Proficient</button>
-          <button type="button" data-skill-filter="Autonomous" class="skill-filter-btn px-3 py-1.5 rounded-full text-xs font-semibold transition">Autonomous</button>
+          <button type="button" data-skill-filter="all" class="skill-filter-btn px-3 py-1.5 rounded-full text-xs font-semibold transition">Tous</button>
+          <button type="button" data-skill-filter="Beginner" class="skill-filter-btn px-3 py-1.5 rounded-full text-xs font-semibold transition">Débutant</button>
+          <button type="button" data-skill-filter="Developing" class="skill-filter-btn px-3 py-1.5 rounded-full text-xs font-semibold transition">En progression</button>
+          <button type="button" data-skill-filter="Proficient" class="skill-filter-btn px-3 py-1.5 rounded-full text-xs font-semibold transition">Maîtrisé</button>
+          <button type="button" data-skill-filter="Autonomous" class="skill-filter-btn px-3 py-1.5 rounded-full text-xs font-semibold transition">Autonome</button>
         </div>
         <div id="skills-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4"></div>
       </div>
@@ -594,11 +594,11 @@
           <!-- Stopwatch Card -->
           <div class="lg:col-span-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm space-y-5">
             <div class="text-center space-y-2">
-              <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-purple-50 dark:bg-purple-950/60 text-purple-700 dark:text-purple-300">Box Trainer / Suturing Lab</span>
+              <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-purple-50 dark:bg-purple-950/60 text-purple-700 dark:text-purple-300">Pelvitrainer / Atelier Sutures</span>
               <div id="lab-timer-display" class="text-5xl font-extrabold font-mono tracking-tight text-slate-900 dark:text-white py-2">00:00.0</div>
               <div class="flex items-center justify-center gap-2">
                 <button id="btn-lab-start" type="button" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-semibold flex items-center gap-1.5 shadow-sm transition">
-                  <i data-lucide="play" class="w-4 h-4"></i><span id="lab-start-label">Start</span>
+                  <i data-lucide="play" class="w-4 h-4"></i><span id="lab-start-label">Démarrer</span>
                 </button>
                 <button id="btn-lab-reset" type="button" class="px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition">
                   Reset
@@ -608,37 +608,37 @@
 
             <form id="form-lab-session" class="space-y-3 pt-4 border-t border-slate-100 dark:border-slate-800">
               <div>
-                <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Drill Type</label>
+                <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Exercice</label>
                 <select id="lab-drill" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
-                  <option value="Intracorporeal Knot Tying">Intracorporeal Knot Tying</option>
-                  <option value="Extracorporeal Knot (Roeder)">Extracorporeal Knot (Roeder)</option>
-                  <option value="Peg Transfer (FLS)">Peg Transfer (FLS)</option>
-                  <option value="Hand-Sewn Bowel Anastomosis">Hand-Sewn Bowel Anastomosis</option>
-                  <option value="Continuous Fascia Closure">Continuous Fascia Closure</option>
+                  <option value="Intracorporeal Knot Tying">Nœud intracorporel (Coelio)</option>
+                  <option value="Extracorporeal Knot (Roeder)">Nœud extracorporel (Roeder)</option>
+                  <option value="Peg Transfer (FLS)">Transfert de plots (FLS)</option>
+                  <option value="Hand-Sewn Bowel Anastomosis">Anastomose digestive manuelle</option>
+                  <option value="Continuous Fascia Closure">Surjet aponévrotique (4:1)</option>
                 </select>
               </div>
               <div class="grid grid-cols-2 gap-3">
                 <div>
-                  <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Reps Completed</label>
+                  <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Répétitions</label>
                   <input id="lab-reps" type="number" min="1" max="100" value="5" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800" />
                 </div>
                 <div>
-                  <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Accuracy / Quality (1–5)</label>
+                  <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Qualité / Précision (1–5)</label>
                   <select id="lab-quality" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
-                    <option value="5">5 — Clean, zero errors</option>
-                    <option value="4" selected>4 — Good precision</option>
-                    <option value="3">3 — Minor hesitation</option>
-                    <option value="2">2 — Needs repetition</option>
-                    <option value="1">1 — Early learning</option>
+                    <option value="5">5 — Propre, zéro erreur</option>
+                    <option value="4" selected>4 — Bonne précision</option>
+                    <option value="3">3 — Légère hésitation</option>
+                    <option value="2">2 — À retravailler</option>
+                    <option value="1">1 — Début d’apprentissage</option>
                   </select>
                 </div>
               </div>
               <div>
-                <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Session Note</label>
-                <input id="lab-note" type="text" placeholder="e.g., 3-0 Vicryl, smoother C-loop with left hand" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800" />
+                <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Note de séance</label>
+                <input id="lab-note" type="text" placeholder="ex : Vicryl 3-0, boucle en C plus fluide main gauche" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800" />
               </div>
               <button type="submit" class="w-full py-2.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-sm font-semibold shadow-sm transition">
-                Save Lab Session &amp; Sync Skill
+                Enregistrer la Séance &amp; Synchroniser
               </button>
             </form>
           </div>
@@ -648,10 +648,10 @@
             <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm">
               <div class="flex items-center justify-between mb-3">
                 <div>
-                  <h3 class="text-sm font-bold text-slate-900 dark:text-white">Time-per-Rep Progression (Seconds)</h3>
-                  <p class="text-xs text-slate-500 dark:text-slate-400">Lower seconds per repetition = faster, smoother dexterity</p>
+                  <h3 class="text-sm font-bold text-slate-900 dark:text-white">Progression du Temps par Répétition (Secondes)</h3>
+                  <p class="text-xs text-slate-500 dark:text-slate-400">Moins de secondes par répétition = geste plus rapide et fluide</p>
                 </div>
-                <span id="lab-best-time" class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300">Best: —</span>
+                <span id="lab-best-time" class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300">Record : —</span>
               </div>
               <div class="relative h-56">
                 <canvas id="chart-lab"></canvas>
@@ -659,7 +659,7 @@
             </div>
 
             <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm">
-              <h3 class="text-sm font-bold text-slate-900 dark:text-white mb-3">Recent Lab Sessions</h3>
+              <h3 class="text-sm font-bold text-slate-900 dark:text-white mb-3">Séances Récentes</h3>
               <div id="lab-sessions-list" class="space-y-2.5"></div>
             </div>
           </div>
@@ -676,8 +676,8 @@
         </div>
         <div class="flex items-center gap-2 shrink-0">
           <div class="inline-flex rounded-xl bg-slate-200/70 dark:bg-slate-800 p-1">
-            <button type="button" data-obj-sub="emc" class="obj-sub-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition">EMC R1 Hub</button>
-            <button type="button" data-obj-sub="goals" class="obj-sub-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition">Personal Goals</button>
+            <button type="button" data-obj-sub="emc" class="obj-sub-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition">Programme EMC R1</button>
+            <button type="button" data-obj-sub="goals" class="obj-sub-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition">Objectifs Perso</button>
           </div>
           <button id="btn-new-objective" type="button" class="px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold shadow-sm flex items-center gap-1.5 transition">
             <i data-lucide="plus" class="w-4 h-4"></i><span data-i18n="btn_add_objective">New Objective</span>
@@ -692,14 +692,14 @@
           <div class="space-y-1">
             <div class="flex items-center gap-2 flex-wrap">
               <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-blue-50 dark:bg-blue-950 text-blue-700 dark:text-blue-300">EMC Techniques Chirurgicales</span>
-              <a href="https://drive.google.com/drive/folders/1344kusedwXWEPG2yqrpxzbsEJi3ArIjj" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-teal-600 dark:text-teal-400 hover:underline inline-flex items-center gap-1">Open Full EMC Drive Folder <i data-lucide="external-link" class="w-3 h-3"></i></a>
+              <a href="https://drive.google.com/drive/folders/1344kusedwXWEPG2yqrpxzbsEJi3ArIjj" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-teal-600 dark:text-teal-400 hover:underline inline-flex items-center gap-1">Ouvrir le dossier EMC Drive <i data-lucide="external-link" class="w-3 h-3"></i></a>
             </div>
-            <h3 class="text-base font-bold text-slate-900 dark:text-white">1st-Year Residency Study Progress</h3>
-            <p id="emc-progress-summary" class="text-xs text-slate-500 dark:text-slate-400">0 / 0 R1 essentials mastered</p>
+            <h3 class="text-base font-bold text-slate-900 dark:text-white">Progression Étude Résidanat 1re Année (R1)</h3>
+            <p id="emc-progress-summary" class="text-xs text-slate-500 dark:text-slate-400">0 / 0 indispensables R1 maîtrisés</p>
           </div>
           <div class="w-full sm:w-64 space-y-1.5">
             <div class="flex justify-between text-xs font-bold">
-              <span class="text-slate-600 dark:text-slate-300">R1 Essentials</span>
+              <span class="text-slate-600 dark:text-slate-300">Indispensables R1</span>
               <span id="emc-r1-pct" class="text-emerald-600 dark:text-emerald-400">0%</span>
             </div>
             <div class="w-full h-2.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
@@ -712,17 +712,17 @@
         <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm flex flex-col md:flex-row gap-3">
           <div class="flex-1 relative">
             <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
-            <input id="emc-search" type="text" placeholder="Search EMC chapter (e.g., laparotomie, anastomose, hernie, appendicite...)" class="w-full pl-9 pr-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+            <input id="emc-search" type="text" placeholder="Rechercher un chapitre EMC (laparotomie, anastomose, hernie, appendicite...)" class="w-full pl-9 pr-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500" />
           </div>
           <select id="emc-module-filter" class="px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
-            <option value="all">All 14 EMC Modules</option>
+            <option value="all">Les 14 Modules EMC</option>
           </select>
           <select id="emc-status-filter" class="px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
-            <option value="r1">★ R1 Must-Know Only</option>
-            <option value="all">All Topics</option>
-            <option value="To Read">To Read</option>
-            <option value="Reading">In Progress</option>
-            <option value="Mastered">Mastered</option>
+            <option value="r1">★ Indispensables R1</option>
+            <option value="all">Tous les chapitres</option>
+            <option value="To Read">À lire</option>
+            <option value="Reading">En cours</option>
+            <option value="Mastered">Maîtrisé</option>
           </select>
         </div>
 
@@ -752,13 +752,13 @@
       </div>
 
       <div class="flex flex-wrap items-center gap-2" id="comp-filter-bar">
-        <button type="button" data-comp-filter="all" class="comp-filter-btn px-3 py-1.5 rounded-full text-xs font-semibold transition">All Grades</button>
+        <button type="button" data-comp-filter="all" class="comp-filter-btn px-3 py-1.5 rounded-full text-xs font-semibold transition">Tous les grades</button>
         <button type="button" data-comp-filter="Grade I" class="comp-filter-btn px-3 py-1.5 rounded-full text-xs font-semibold transition">Grade I</button>
         <button type="button" data-comp-filter="Grade II" class="comp-filter-btn px-3 py-1.5 rounded-full text-xs font-semibold transition">Grade II</button>
         <button type="button" data-comp-filter="Grade IIIa" class="comp-filter-btn px-3 py-1.5 rounded-full text-xs font-semibold transition">Grade IIIa</button>
         <button type="button" data-comp-filter="Grade IIIb" class="comp-filter-btn px-3 py-1.5 rounded-full text-xs font-semibold transition">Grade IIIb</button>
         <button type="button" data-comp-filter="Grade IV" class="comp-filter-btn px-3 py-1.5 rounded-full text-xs font-semibold transition">Grade IV</button>
-        <button type="button" data-comp-filter="Near-Miss" class="comp-filter-btn px-3 py-1.5 rounded-full text-xs font-semibold transition">Intra-op Near-Miss</button>
+        <button type="button" data-comp-filter="Near-Miss" class="comp-filter-btn px-3 py-1.5 rounded-full text-xs font-semibold transition">Presqu’accident (Near-Miss)</button>
       </div>
       <div id="complications-list" class="space-y-4"></div>
     </section>
@@ -789,15 +789,15 @@
       <div id="anat-sub-atlas" class="space-y-4">
         <div class="flex flex-wrap items-center gap-2" id="anat-filter-bar">
           <button type="button" data-anat-filter="all" class="anat-filter-btn px-3 py-1.5 rounded-full text-xs font-semibold transition">Toutes les Fiches</button>
-          <button type="button" data-anat-filter="Breast / Sénologie" class="anat-filter-btn px-3 py-1.5 rounded-full text-xs font-semibold transition">Breast / Sénologie</button>
-          <button type="button" data-anat-filter="Endocrine" class="anat-filter-btn px-3 py-1.5 rounded-full text-xs font-semibold transition">Endocrine</button>
+          <button type="button" data-anat-filter="Breast / Sénologie" class="anat-filter-btn px-3 py-1.5 rounded-full text-xs font-semibold transition">Sein / Sénologie</button>
+          <button type="button" data-anat-filter="Endocrine" class="anat-filter-btn px-3 py-1.5 rounded-full text-xs font-semibold transition">Endocrinien</button>
           <button type="button" data-anat-filter="Colorectal" class="anat-filter-btn px-3 py-1.5 rounded-full text-xs font-semibold transition">Colorectal</button>
-          <button type="button" data-anat-filter="Upper GI / Gastric" class="anat-filter-btn px-3 py-1.5 rounded-full text-xs font-semibold transition">Upper GI / Gastric</button>
-          <button type="button" data-anat-filter="Hepatobiliary" class="anat-filter-btn px-3 py-1.5 rounded-full text-xs font-semibold transition">Hepatobiliary</button>
-          <button type="button" data-anat-filter="Abdominal Wall / Hernia" class="anat-filter-btn px-3 py-1.5 rounded-full text-xs font-semibold transition">Abdominal Wall</button>
-          <button type="button" data-anat-filter="Proctology" class="anat-filter-btn px-3 py-1.5 rounded-full text-xs font-semibold transition">Proctology</button>
-          <button type="button" data-anat-filter="Visceral / Digestive" class="anat-filter-btn px-3 py-1.5 rounded-full text-xs font-semibold transition">Visceral</button>
-          <button type="button" data-anat-filter="Gyneco-Visceral" class="anat-filter-btn px-3 py-1.5 rounded-full text-xs font-semibold transition">Gyneco-Visceral</button>
+          <button type="button" data-anat-filter="Upper GI / Gastric" class="anat-filter-btn px-3 py-1.5 rounded-full text-xs font-semibold transition">Estomac / Œso</button>
+          <button type="button" data-anat-filter="Hepatobiliary" class="anat-filter-btn px-3 py-1.5 rounded-full text-xs font-semibold transition">Hépatobiliaire</button>
+          <button type="button" data-anat-filter="Abdominal Wall / Hernia" class="anat-filter-btn px-3 py-1.5 rounded-full text-xs font-semibold transition">Paroi / Hernies</button>
+          <button type="button" data-anat-filter="Proctology" class="anat-filter-btn px-3 py-1.5 rounded-full text-xs font-semibold transition">Proctologie</button>
+          <button type="button" data-anat-filter="Visceral / Digestive" class="anat-filter-btn px-3 py-1.5 rounded-full text-xs font-semibold transition">Viscéral</button>
+          <button type="button" data-anat-filter="Gyneco-Visceral" class="anat-filter-btn px-3 py-1.5 rounded-full text-xs font-semibold transition">Gynéco-Viscéral</button>
         </div>
         <div id="anatomy-grid" class="grid grid-cols-1 lg:grid-cols-2 gap-6"></div>
       </div>
@@ -927,15 +927,15 @@
 
   <!-- ==================== MODALS ==================== -->
 
-  <!-- Modal 0: 15-Second Post-OR Quick Log -->
+  <!-- Modal 0: Ajout Rapide Post-Bloc (15s) -->
   <div id="modal-quick-log" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop overflow-y-auto">
     <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-2xl w-full max-w-lg my-auto">
       <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
         <div class="flex items-center gap-2">
           <div class="w-7 h-7 rounded-lg bg-teal-50 dark:bg-teal-950 text-teal-600 dark:text-teal-400 flex items-center justify-center"><i data-lucide="zap" class="w-4 h-4"></i></div>
           <div>
-            <h3 class="text-base font-bold text-slate-900 dark:text-white">15-Second Post-OR Quick Log</h3>
-            <p class="text-[11px] text-slate-500">Logs case + auto-updates matching skill progress</p>
+            <h3 class="text-base font-bold text-slate-900 dark:text-white">Ajout Rapide Post-Bloc (15s)</h3>
+            <p class="text-[11px] text-slate-500">Enregistre le cas + met à jour votre progression automatiquement</p>
           </div>
         </div>
         <button type="button" data-close-modal="modal-quick-log" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200">
@@ -944,7 +944,7 @@
       </div>
       <form id="form-quick-log" class="p-6 space-y-4">
         <div>
-          <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Tap Procedure or Type *</label>
+          <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Touchez une Intervention ou Saisissez *</label>
           <div class="flex flex-wrap gap-1.5 mb-2">
             <button type="button" data-ql-proc="KC du Sein (Mastectomie / Tumorectomie + Curage)" class="ql-proc-chip px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-blue-100 dark:hover:bg-blue-900 text-xs font-semibold">KC du Sein</button>
             <button type="button" data-ql-proc="Adénofibrome du Sein (ADF)" class="ql-proc-chip px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-blue-100 dark:hover:bg-blue-900 text-xs font-semibold">ADF Sein</button>
@@ -962,19 +962,19 @@
             <button type="button" data-ql-proc="Appendectomy" class="ql-proc-chip px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-blue-100 dark:hover:bg-blue-900 text-xs font-semibold">Appendectomy</button>
             <button type="button" data-ql-proc="Cholecystectomy" class="ql-proc-chip px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-blue-100 dark:hover:bg-blue-900 text-xs font-semibold">Cholecystectomy</button>
           </div>
-          <input id="ql-procedure" type="text" list="procedure-suggestions" required placeholder="Procedure name..." class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800" />
+          <input id="ql-procedure" type="text" list="procedure-suggestions" required placeholder="Nom de l’intervention..." class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800" />
         </div>
         <div class="grid grid-cols-2 gap-3">
           <div>
-            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Role</label>
+            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Rôle</label>
             <select id="ql-role" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
-              <option value="Performed">Performed</option>
-              <option value="Assisted">Assisted</option>
-              <option value="Observed">Observed</option>
+              <option value="Performed">Opérateur (Performed)</option>
+              <option value="Assisted">Aide (Assisted)</option>
+              <option value="Observed">Observé (Observed)</option>
             </select>
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Zwisch Supervision</label>
+            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Échelle de Zwisch</label>
             <select id="ql-zwisch" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
               <option value="Show & Tell">1. Show &amp; Tell</option>
               <option value="Active Help">2. Active Help</option>
@@ -983,27 +983,27 @@
             </select>
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Approach</label>
+            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Voie d’abord</label>
             <select id="ql-approach" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
-              <option value="Laparoscopic">Laparoscopic</option>
-              <option value="Open">Open</option>
+              <option value="Laparoscopic">Coelioscopie</option>
+              <option value="Open">Laparotomie / Ouvert</option>
               <option value="Converted">Converted</option>
             </select>
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Duration (min)</label>
+            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Durée (min)</label>
             <input id="ql-duration" type="number" min="5" max="600" value="50" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800" />
           </div>
         </div>
         <div>
-          <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">1-Line Key Takeaway / Findings</label>
+          <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Point Clé / Constatation en 1 Ligne</label>
           <input id="ql-note" type="text" placeholder="e.g., Retrocecal appendix, clean base ligation, zero bleeding" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800" />
         </div>
         <div class="pt-3 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2">
           <button type="button" id="btn-ql-and-cro" class="px-3.5 py-2 rounded-xl border border-blue-200 dark:border-blue-800 text-blue-700 dark:text-blue-300 text-xs font-semibold hover:bg-blue-50 dark:hover:bg-blue-950/50">
-            Save &amp; Generate AI CRO →
+            Enregistrer &amp; Générer CRO IA →
           </button>
-          <button type="submit" class="px-5 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-sm font-semibold shadow-sm">Quick Save</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-sm font-semibold shadow-sm">Enregistrer</button>
         </div>
       </form>
     </div>
@@ -1013,7 +1013,7 @@
   <div id="modal-case" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop overflow-y-auto">
     <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-2xl w-full max-w-2xl my-auto max-h-[92vh] flex flex-col">
       <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
-        <h3 id="modal-case-title" class="text-base font-bold text-slate-900 dark:text-white">Log Surgical Operation</h3>
+        <h3 id="modal-case-title" class="text-base font-bold text-slate-900 dark:text-white">Enregistrer une Intervention</h3>
         <button type="button" data-close-modal="modal-case" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
@@ -1044,7 +1044,7 @@
           </div>
 
           <div class="sm:col-span-2">
-            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Procedure Name *</label>
+            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Nom de l’Intervention *</label>
             <input id="case-procedure" type="text" list="procedure-suggestions" required placeholder="e.g., Laparoscopic Cholecystectomy" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500" />
             <datalist id="procedure-suggestions">
               <option value="KC du Sein (Mastectomie / Tumorectomie + Curage)"></option>
@@ -1075,7 +1075,7 @@
             <input id="case-date" type="date" required class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500" />
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Specialty *</label>
+            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Spécialité *</label>
             <select id="case-specialty" required class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500">
               <option value="Breast / Sénologie">Breast / Sénologie</option>
               <option value="Endocrine">Endocrine</option>
@@ -1091,74 +1091,84 @@
             </select>
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Your Role *</label>
+            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Votre Rôle *</label>
             <select id="case-role" required class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500">
-              <option value="Performed">Performed (Primary Surgeon)</option>
-              <option value="Assisted">Assisted (First / Second Assist)</option>
-              <option value="Observed">Observed</option>
-              <option value="Practiced">Practiced (Dry Lab / Simulation)</option>
+              <option value="Performed">Opérateur principal (Performed)</option>
+              <option value="Assisted">Aide opératoire (Assisted)</option>
+              <option value="Observed">Observé (Observed)</option>
+              <option value="Practiced">Simulation / Dry Lab</option>
             </select>
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Zwisch Supervision Level</label>
+            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Niveau de Supervision (Zwisch)</label>
             <select id="case-zwisch" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500">
-              <option value="Show & Tell">1. Show &amp; Tell (Senior leads)</option>
-              <option value="Active Help">2. Active Help (Co-operating)</option>
-              <option value="Passive Help">3. Passive Help (Resident leads)</option>
-              <option value="Supervision Only">4. Supervision Only (Independent)</option>
+              <option value="Show & Tell">1. Démonstration (Show & Tell)</option>
+              <option value="Active Help">2. Aide active (Active Help)</option>
+              <option value="Passive Help">3. Aide passive (Passive Help)</option>
+              <option value="Supervision Only">4. Supervision seule (Autonome)</option>
             </select>
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Surgical Approach *</label>
+            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Voie d’Abord *</label>
             <select id="case-approach" required class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500">
-              <option value="Laparoscopic">Laparoscopic</option>
-              <option value="Open">Open</option>
-              <option value="Converted">Converted (Lap→Open)</option>
-              <option value="Endoscopic">Endoscopic</option>
-              <option value="Robotic">Robotic</option>
+              <option value="Laparoscopic">Coelioscopie</option>
+              <option value="Open">Laparotomie / Ouvert</option>
+              <option value="Converted">Conversion (Coelio→Ouvert)</option>
+              <option value="Endoscopic">Endoscopie</option>
+              <option value="Robotic">Robotique</option>
               <option value="Simulation">Dry Lab / Simulation</option>
             </select>
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Urgency &amp; Duration (min)</label>
+            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Urgence &amp; Durée (min)</label>
             <div class="grid grid-cols-2 gap-2">
               <select id="case-urgency" class="px-2.5 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
-                <option value="Elective">Elective</option>
-                <option value="Emergency">Emergency</option>
+                <option value="Elective">Réglée</option>
+                <option value="Emergency">Urgence (Garde)</option>
               </select>
               <input id="case-duration" type="number" min="5" max="900" value="60" class="px-2.5 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800" />
             </div>
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Supervising Senior</label>
+            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Senior / Chef de Bloc</label>
             <input id="case-senior" type="text" placeholder="e.g., Dr. Benali" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800" />
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Linked Anatomy / Fiche</label>
+            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Fiche Anatomique Liée</label>
             <select id="case-anatomy" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
-              <option value="">None</option>
+              <option value="">Aucune</option>
             </select>
           </div>
 
           <!-- Operative Steps Performed Checkboxes -->
           <div class="sm:col-span-2">
-            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Key Operative Steps You Performed</label>
-            <div id="case-steps-grid" class="flex flex-wrap gap-2">
-              <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs cursor-pointer"><input type="checkbox" value="Incision / Trocars" class="case-step-cb rounded text-blue-600" />Incision / Trocars</label>
-              <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs cursor-pointer"><input type="checkbox" value="Exposure" class="case-step-cb rounded text-blue-600" />Exposure</label>
-              <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs cursor-pointer"><input type="checkbox" value="Dissection" class="case-step-cb rounded text-blue-600" />Dissection</label>
-              <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs cursor-pointer"><input type="checkbox" value="Vascular / Duct Control" class="case-step-cb rounded text-blue-600" />Vascular / Duct Control</label>
-              <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs cursor-pointer"><input type="checkbox" value="Resection / Anastomosis / Mesh" class="case-step-cb rounded text-blue-600" />Resection / Anastomosis / Mesh</label>
-              <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs cursor-pointer"><input type="checkbox" value="Hemostasis & Closure" class="case-step-cb rounded text-blue-600" />Hemostasis &amp; Closure</label>
+            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">Temps Opératoires Réalisés (Cochez vos gestes)</label>
+            <div id="case-steps-grid" class="flex flex-wrap gap-1.5">
+              <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs cursor-pointer"><input type="checkbox" value="Installation & Champage" class="case-step-cb rounded text-blue-600" />Installation &amp; Champage</label>
+              <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs cursor-pointer"><input type="checkbox" value="Incision / Open-Coelio & Trocarts" class="case-step-cb rounded text-blue-600" />Incision / Open-Coelio &amp; Trocarts</label>
+              <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs cursor-pointer"><input type="checkbox" value="Exploration de la cavité" class="case-step-cb rounded text-blue-600" />Exploration de la cavité</label>
+              <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs cursor-pointer"><input type="checkbox" value="Exposition & Adhésiolyse" class="case-step-cb rounded text-blue-600" />Exposition &amp; Adhésiolyse</label>
+              <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs cursor-pointer"><input type="checkbox" value="Dissection anatomique" class="case-step-cb rounded text-blue-600" />Dissection anatomique</label>
+              <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs cursor-pointer"><input type="checkbox" value="Vue Critique de Sécurité (CVS)" class="case-step-cb rounded text-blue-600" />Vue Critique de Sécurité (CVS)</label>
+              <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs cursor-pointer"><input type="checkbox" value="Contrôle vasculaire / canalaire" class="case-step-cb rounded text-blue-600" />Contrôle vasculaire / canalaire</label>
+              <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs cursor-pointer"><input type="checkbox" value="Repérage nerfs / uretère / parathyroïdes" class="case-step-cb rounded text-blue-600" />Repérage nerfs / uretère / parathyroïdes</label>
+              <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs cursor-pointer"><input type="checkbox" value="Curage ganglionnaire" class="case-step-cb rounded text-blue-600" />Curage ganglionnaire</label>
+              <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs cursor-pointer"><input type="checkbox" value="Résection / Exérèse" class="case-step-cb rounded text-blue-600" />Résection / Exérèse</label>
+              <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs cursor-pointer"><input type="checkbox" value="Anastomose digestive" class="case-step-cb rounded text-blue-600" />Anastomose digestive</label>
+              <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs cursor-pointer"><input type="checkbox" value="Pose de prothèse (Hernie / Éventration)" class="case-step-cb rounded text-blue-600" />Pose de prothèse</label>
+              <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs cursor-pointer"><input type="checkbox" value="Confection / Fermeture de stomie" class="case-step-cb rounded text-blue-600" />Confection / Fermeture de stomie</label>
+              <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs cursor-pointer"><input type="checkbox" value="Lavage & Hémostase" class="case-step-cb rounded text-blue-600" />Lavage &amp; Hémostase</label>
+              <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs cursor-pointer"><input type="checkbox" value="Drainage (Redon / Lame)" class="case-step-cb rounded text-blue-600" />Drainage (Redon / Lame)</label>
+              <label class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs cursor-pointer"><input type="checkbox" value="Fermeture aponévrotique & cutanée" class="case-step-cb rounded text-blue-600" />Fermeture aponévrotique &amp; cutanée</label>
             </div>
           </div>
 
           <div class="sm:col-span-2">
-            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Technique &amp; Key Operative Details</label>
+            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Technique &amp; Détails Opératoires</label>
             <input id="case-technique" type="text" placeholder="e.g., 4-port lap, Critical View of Safety, Lichtenstein tension-free mesh..." class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800" />
           </div>
           <div class="sm:col-span-2">
-            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Intraoperative Notes &amp; Reflections</label>
+            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Notes Per-Opératoires &amp; Réflexions</label>
             <textarea id="case-notes" rows="2" placeholder="Difficulties encountered, anatomical variants, feedback from senior..." class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800"></textarea>
           </div>
 
@@ -1190,8 +1200,8 @@
           </div>
         </div>
         <div class="pt-3 border-t border-slate-200 dark:border-slate-800 flex justify-end gap-2">
-          <button type="button" data-close-modal="modal-case" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Cancel</button>
-          <button type="submit" class="px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold shadow-sm">Save Operation</button>
+          <button type="button" data-close-modal="modal-case" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Annuler</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold shadow-sm">Enregistrer l’Intervention</button>
         </div>
       </form>
     </div>
@@ -1201,7 +1211,7 @@
   <div id="modal-skill" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop overflow-y-auto">
     <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-2xl w-full max-w-lg my-auto">
       <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
-        <h3 id="modal-skill-title" class="text-base font-bold text-slate-900 dark:text-white">Update Surgical Skill</h3>
+        <h3 id="modal-skill-title" class="text-base font-bold text-slate-900 dark:text-white">Mettre à jour un Geste</h3>
         <button type="button" data-close-modal="modal-skill" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
@@ -1209,12 +1219,12 @@
       <form id="form-skill" class="p-6 space-y-4">
         <input type="hidden" id="skill-id" />
         <div>
-          <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Procedure / Skill Name *</label>
+          <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Nom du Geste / Intervention *</label>
           <input id="skill-name" type="text" required placeholder="e.g., Laparoscopic Knot Tying" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800" />
         </div>
         <div class="grid grid-cols-2 gap-4">
           <div>
-            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Specialty</label>
+            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Spécialité</label>
             <select id="skill-specialty" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
               <option value="Breast / Sénologie">Breast / Sénologie</option>
               <option value="Endocrine">Endocrine</option>
@@ -1230,7 +1240,7 @@
             </select>
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Competency Level</label>
+            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Niveau de Compétence</label>
             <select id="skill-level" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
               <option value="Beginner">Beginner</option>
               <option value="Developing">Developing</option>
@@ -1241,35 +1251,35 @@
         </div>
         <div>
           <div class="flex justify-between text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">
-            <label for="skill-progress">Progression &amp; Confidence Score</label>
+            <label for="skill-progress">Score de Maîtrise &amp; Confiance</label>
             <span id="skill-progress-val" class="text-blue-600 dark:text-blue-400">50%</span>
           </div>
           <input id="skill-progress" type="range" min="0" max="100" step="5" value="50" class="w-full accent-blue-600" />
         </div>
         <div class="grid grid-cols-2 gap-4">
           <div>
-            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Primary Experience Tag</label>
+            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Expérience Principale</label>
             <select id="skill-experience" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
-              <option value="Observed">Observed</option>
-              <option value="Assisted">Assisted</option>
-              <option value="Performed">Performed</option>
+              <option value="Observed">Observé (Observed)</option>
+              <option value="Assisted">Aide (Assisted)</option>
+              <option value="Performed">Opérateur (Performed)</option>
               <option value="Practiced">Practiced</option>
             </select>
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Linked Anatomy / Fiche</label>
+            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Fiche Anatomique Liée</label>
             <select id="skill-anatomy" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
-              <option value="">None</option>
+              <option value="">Aucune</option>
             </select>
           </div>
         </div>
         <div>
-          <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Target Criteria / Next Step</label>
+          <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Critère Cible / Prochaine Étape</label>
           <input id="skill-next-step" type="text" placeholder="e.g., Independent dissection of mesoappendix" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800" />
         </div>
         <div class="pt-3 border-t border-slate-200 dark:border-slate-800 flex justify-end gap-2">
-          <button type="button" data-close-modal="modal-skill" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Cancel</button>
-          <button type="submit" class="px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold">Save Skill</button>
+          <button type="button" data-close-modal="modal-skill" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Annuler</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold">Enregistrer le Geste</button>
         </div>
       </form>
     </div>
@@ -1279,7 +1289,7 @@
   <div id="modal-objective" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop overflow-y-auto">
     <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-2xl w-full max-w-lg my-auto">
       <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
-        <h3 class="text-base font-bold text-slate-900 dark:text-white">Personal Learning Objective</h3>
+        <h3 class="text-base font-bold text-slate-900 dark:text-white">Objectif d’Apprentissage</h3>
         <button type="button" data-close-modal="modal-objective" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
@@ -1287,12 +1297,12 @@
       <form id="form-objective" class="p-6 space-y-4">
         <input type="hidden" id="obj-id" />
         <div>
-          <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Objective Title *</label>
+          <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Intitulé de l’Objectif *</label>
           <input id="obj-title" type="text" required placeholder="e.g., Achieve Critical View of Safety in 10 consecutive lap choles" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800" />
         </div>
         <div class="grid grid-cols-2 gap-4">
           <div>
-            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Specialty</label>
+            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Spécialité</label>
             <select id="obj-specialty" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
               <option value="Breast / Sénologie">Breast / Sénologie</option>
               <option value="Endocrine">Endocrine</option>
@@ -1308,17 +1318,17 @@
             </select>
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Target Date</label>
+            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Date Cible</label>
             <input id="obj-due" type="date" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800" />
           </div>
         </div>
         <div>
-          <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Action Steps (one per line)</label>
+          <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Étapes clés (une par ligne)</label>
           <textarea id="obj-steps" rows="3" placeholder="Review Strasberg CVS criteria&#10;Practice clip applier orientation&#10;Complete 5 supervised dissections" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800"></textarea>
         </div>
         <div class="pt-3 border-t border-slate-200 dark:border-slate-800 flex justify-end gap-2">
-          <button type="button" data-close-modal="modal-objective" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Cancel</button>
-          <button type="submit" class="px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold">Save Objective</button>
+          <button type="button" data-close-modal="modal-objective" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Annuler</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold">Enregistrer l’Objectif</button>
         </div>
       </form>
     </div>
@@ -1328,7 +1338,7 @@
   <div id="modal-complication" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop overflow-y-auto">
     <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-2xl w-full max-w-lg my-auto">
       <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
-        <h3 class="text-base font-bold text-slate-900 dark:text-white">Log Complication &amp; Lesson Learned</h3>
+        <h3 class="text-base font-bold text-slate-900 dark:text-white">Noter une Complication / Leçon RMM</h3>
         <button type="button" data-close-modal="modal-complication" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
@@ -1336,15 +1346,15 @@
       <form id="form-complication" class="p-6 space-y-4">
         <div class="grid grid-cols-2 gap-4">
           <div class="col-span-2">
-            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Complication / Event Title *</label>
+            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Intitulé de la Complication / Événement *</label>
             <input id="comp-title-input" type="text" required placeholder="e.g., Superficial Surgical Site Infection (SSI)" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800" />
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Related Procedure *</label>
+            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Intervention Concernée *</label>
             <input id="comp-procedure" type="text" required placeholder="e.g., Appendectomy" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800" />
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Clavien-Dindo Grade *</label>
+            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Grade Clavien-Dindo *</label>
             <select id="comp-grade" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
               <option value="Near-Miss">Intra-op Near-Miss</option>
               <option value="Grade I">Grade I (Bedside / Deviation)</option>
@@ -1359,7 +1369,7 @@
             <input id="comp-date" type="date" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800" />
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Specialty</label>
+            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Spécialité</label>
             <select id="comp-specialty" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
               <option value="Breast / Sénologie">Breast / Sénologie</option>
               <option value="Endocrine">Endocrine</option>
@@ -1374,17 +1384,17 @@
             </select>
           </div>
           <div class="col-span-2">
-            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Root Cause &amp; Clinical Context</label>
+            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Cause &amp; Contexte Clinique</label>
             <textarea id="comp-context" rows="2" placeholder="What happened intraoperatively or post-op?" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800"></textarea>
           </div>
           <div class="col-span-2">
-            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Lesson Learned &amp; Prevention Rule *</label>
+            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Leçon Apprise &amp; Règle de Prévention *</label>
             <textarea id="comp-lesson" rows="2" required placeholder="Concrete rule to apply on every future case..." class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800"></textarea>
           </div>
         </div>
         <div class="pt-3 border-t border-slate-200 dark:border-slate-800 flex justify-end gap-2">
-          <button type="button" data-close-modal="modal-complication" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Cancel</button>
-          <button type="submit" class="px-5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold">Save Lesson</button>
+          <button type="button" data-close-modal="modal-complication" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Annuler</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold">Enregistrer la Leçon</button>
         </div>
       </form>
     </div>
@@ -1410,23 +1420,23 @@
   <div id="modal-anatomy-add" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop overflow-y-auto">
     <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-2xl w-full max-w-lg my-auto max-h-[92vh] flex flex-col">
       <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
-        <h3 class="text-base font-bold text-slate-900 dark:text-white">Add Fiche Opératoire &amp; Anatomy</h3>
+        <h3 class="text-base font-bold text-slate-900 dark:text-white">Ajouter une Fiche Opératoire &amp; Anatomie</h3>
         <button type="button" data-close-modal="modal-anatomy-add" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
       <form id="form-anatomy" class="p-6 overflow-y-auto space-y-3.5">
         <div>
-          <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Anatomical Region / Fiche Title *</label>
+          <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Région Anatomique / Titre de la Fiche *</label>
           <input id="anat-new-title" type="text" required placeholder="e.g., Right Colon &amp; Ileocolic Pedicle" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800" />
         </div>
         <div class="grid grid-cols-2 gap-3">
           <div>
-            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Linked Procedure *</label>
+            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Intervention Liée *</label>
             <input id="anat-new-proc" type="text" required placeholder="e.g., Right Hemicolectomy" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800" />
           </div>
           <div>
-            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Specialty</label>
+            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Spécialité</label>
             <select id="anat-new-spec" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
               <option value="Breast / Sénologie">Breast / Sénologie</option>
               <option value="Endocrine">Endocrine</option>
@@ -1442,28 +1452,28 @@
           </div>
         </div>
         <div>
-          <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Patient Positioning &amp; Trocar Setup</label>
+          <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Installation &amp; Trocarts / Incision</label>
           <input id="anat-new-setup" type="text" placeholder="e.g., French position, 10mm umbilical, 5mm suprapubic, 5mm LLQ" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800" />
         </div>
         <div>
-          <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Scrub Nurse Kit (Instruments &amp; Sutures)</label>
+          <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Matériel IBODE (Instruments &amp; Fils)</label>
           <input id="anat-new-kit" type="text" placeholder="e.g., 30° optic, bipolar, GIA stapler, 3-0 PDS, endobag" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800" />
         </div>
         <div>
-          <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Key Surgical Landmarks (one per line) *</label>
+          <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Repères Anatomiques Clés (un par ligne) *</label>
           <textarea id="anat-new-landmarks" rows="3" required placeholder="Toldt's fascia (avascular retroperitoneal plane)&#10;Ileocolic artery &amp; vein crossing SMV" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800"></textarea>
         </div>
         <div>
-          <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Danger Zones / Structures at Risk *</label>
+          <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Zones à Risque / Structures Nobles *</label>
           <textarea id="anat-new-dangers" rows="2" required placeholder="Right ureter, 2nd/3rd portion of duodenum, gonadal vessels" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800"></textarea>
         </div>
         <div>
-          <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Personal Operative Pearls</label>
+          <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Astuces Opératoires Personnelles</label>
           <textarea id="anat-new-pearls" rows="2" placeholder="Medial-to-lateral dissection helps identify duodenum early..." class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800"></textarea>
         </div>
         <div class="pt-3 border-t border-slate-200 dark:border-slate-800 flex justify-end gap-2">
-          <button type="button" data-close-modal="modal-anatomy-add" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Cancel</button>
-          <button type="submit" class="px-5 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-sm font-semibold">Add Reference</button>
+          <button type="button" data-close-modal="modal-anatomy-add" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Annuler</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-sm font-semibold">Ajouter la Fiche</button>
         </div>
       </form>
     </div>
@@ -1473,7 +1483,7 @@
   <div id="modal-api-key" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop">
     <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-2xl w-full max-w-md">
       <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
-        <h3 class="text-base font-bold text-slate-900 dark:text-white">Gemini AI Settings</h3>
+        <h3 class="text-base font-bold text-slate-900 dark:text-white">Paramètres IA Gemini</h3>
         <button type="button" data-close-modal="modal-api-key" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
@@ -1481,11 +1491,11 @@
       <form id="form-api-key" class="p-6 space-y-4">
         <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">Your Gemini API key is saved strictly in your browser's local storage and sent directly to Google's Gemini API when you click Generate. Without a key, SurgTrack uses its built-in structured surgical template generator offline.</p>
         <div>
-          <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Google Gemini API Key</label>
+          <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Clé API Google Gemini</label>
           <input id="input-gemini-key" type="password" placeholder="AIza..." class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 font-mono" />
         </div>
         <div>
-          <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Preferred Model</label>
+          <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Modèle Préféré</label>
           <select id="input-gemini-model" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
             <option value="gemini-2.5-flash">gemini-2.5-flash (Recommended)</option>
             <option value="gemini-2.0-flash">gemini-2.0-flash</option>
@@ -1493,20 +1503,20 @@
           </select>
         </div>
         <div class="pt-3 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between gap-2">
-          <button type="button" id="btn-clear-api-key" class="px-3 py-2 rounded-xl text-xs font-semibold text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/50">Remove Key</button>
-          <button type="submit" class="px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold">Save Key</button>
+          <button type="button" id="btn-clear-api-key" class="px-3 py-2 rounded-xl text-xs font-semibold text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/50">Supprimer la Clé</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold">Enregistrer la Clé</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- Modal 8: Anonymized Incision Import -->
+  <!-- Modal 8: Anonymized Importer Incision -->
   <div id="modal-incision" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop overflow-y-auto">
     <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-2xl w-full max-w-lg my-auto">
       <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
         <div>
-          <h3 class="text-base font-bold text-slate-900 dark:text-white">Import Anonymized Case from Incision</h3>
-          <p class="text-[11px] text-slate-500">Automatically strips patient names, IDs, and room numbers</p>
+          <h3 class="text-base font-bold text-slate-900 dark:text-white">Importer un Cas Anonymisé depuis Incision</h3>
+          <p class="text-[11px] text-slate-500">Supprime automatiquement nom, IPP, salle et téléphone</p>
         </div>
         <button type="button" data-close-modal="modal-incision" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200">
           <i data-lucide="x" class="w-5 h-5"></i>
@@ -1516,8 +1526,8 @@
         <p class="text-xs text-slate-500 dark:text-slate-400">Paste a CRO snippet or exported JSON from <strong>Incision</strong>. SurgTrack extracts procedure, approach, date, and operative notes while stripping patient identifiers.</p>
         <textarea id="incision-paste-input" rows="6" placeholder="Paste Incision CRO text or JSON here...&#10;Example:&#10;Intervention: Cholécystectomie coelioscopique&#10;Date: 2026-12-01&#10;CRO: 4 trocarts, triangle de Calot disséqué, CVS validé..." class="w-full px-3 py-2 text-xs font-mono rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800"></textarea>
         <div class="flex justify-end gap-2">
-          <button type="button" id="btn-incision-to-cro" class="px-3.5 py-2 rounded-xl border border-blue-200 dark:border-blue-800 text-blue-700 dark:text-blue-300 text-xs font-semibold hover:bg-blue-50 dark:hover:bg-blue-950/50">Send to AI CRO Studio</button>
-          <button type="button" id="btn-incision-to-log" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold">Import to Logbook</button>
+          <button type="button" id="btn-incision-to-cro" class="px-3.5 py-2 rounded-xl border border-blue-200 dark:border-blue-800 text-blue-700 dark:text-blue-300 text-xs font-semibold hover:bg-blue-50 dark:hover:bg-blue-950/50">Envoyer au Studio CRO IA</button>
+          <button type="button" id="btn-incision-to-log" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold">Importer dans le Carnet</button>
         </div>
       </div>
     </div>
@@ -1527,32 +1537,32 @@
   <div id="modal-data" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop">
     <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-2xl w-full max-w-md">
       <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
-        <h3 class="text-base font-bold text-slate-900 dark:text-white">Data, Carnet PDF &amp; Backup</h3>
+        <h3 class="text-base font-bold text-slate-900 dark:text-white">Données, Carnet PDF &amp; Sauvegarde</h3>
         <button type="button" data-close-modal="modal-data" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200">
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
       </div>
       <div class="p-6 space-y-3">
-        <p class="text-xs text-slate-500 dark:text-slate-400">All surgical records, CROs, lab drills, and API keys stay strictly on your device.</p>
+        <p class="text-xs text-slate-500 dark:text-slate-400">Toutes vos données chirurgicales, CRO, photos et clé API restent strictement sur votre appareil.</p>
         <button id="btn-export-carnet-pdf" type="button" class="w-full px-4 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-sm font-semibold flex items-center justify-center gap-2 transition">
-          <i data-lucide="printer" class="w-4 h-4"></i>Print / Save Carnet de Stage (PDF)
+          <i data-lucide="printer" class="w-4 h-4"></i>Imprimer / Save Carnet de Stage (PDF)
         </button>
         <button id="btn-open-incision-modal" type="button" class="w-full px-4 py-2.5 rounded-xl border border-blue-200 dark:border-blue-800 bg-blue-50/50 dark:bg-blue-950/30 hover:bg-blue-50 dark:hover:bg-blue-950/60 text-blue-700 dark:text-blue-300 text-sm font-semibold flex items-center justify-center gap-2 transition">
-          <i data-lucide="arrow-down-to-line" class="w-4 h-4"></i>Import Anonymized Case from Incision
+          <i data-lucide="arrow-down-to-line" class="w-4 h-4"></i>Importer un Cas Anonymisé depuis Incision
         </button>
         <button id="btn-export-json" type="button" class="w-full px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold flex items-center justify-center gap-2 transition">
-          <i data-lucide="download" class="w-4 h-4"></i>Export Full Backup (JSON)
+          <i data-lucide="download" class="w-4 h-4"></i>Exporter Sauvegarde Complète (JSON)
         </button>
         <button id="btn-export-csv" type="button" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 text-sm font-semibold flex items-center justify-center gap-2 transition">
-          <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>Export Logbook (CSV)
+          <i data-lucide="file-spreadsheet" class="w-4 h-4"></i>Exporter le Carnet Opératoire (CSV)
         </button>
         <label class="w-full px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 text-sm font-semibold flex items-center justify-center gap-2 cursor-pointer transition">
-          <i data-lucide="upload" class="w-4 h-4"></i>Import JSON Backup
+          <i data-lucide="upload" class="w-4 h-4"></i>Importer une Sauvegarde JSON
           <input id="input-import-json" type="file" accept=".json" class="hidden" />
         </label>
         <div class="pt-3 border-t border-slate-200 dark:border-slate-800 flex gap-2">
-          <button id="btn-reset-demo" type="button" class="flex-1 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800">Restore Demo Data</button>
-          <button id="btn-clear-all" type="button" class="flex-1 px-3 py-2 rounded-xl bg-rose-50 dark:bg-rose-950/60 text-xs font-semibold text-rose-600 dark:text-rose-400 hover:bg-rose-100 dark:hover:bg-rose-900/60">Clear All (Start Fresh)</button>
+          <button id="btn-reset-demo" type="button" class="flex-1 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800">Restaurer Données Démo</button>
+          <button id="btn-clear-all" type="button" class="flex-1 px-3 py-2 rounded-xl bg-rose-50 dark:bg-rose-950/60 text-xs font-semibold text-rose-600 dark:text-rose-400 hover:bg-rose-100 dark:hover:bg-rose-900/60">Tout Effacer (Démarrer à Zéro)</button>
         </div>
       </div>
     </div>
@@ -1686,7 +1696,7 @@
           skills_title: 'Skills Competency & Dry Lab Trainer',
           skills_sub: 'Monitor procedure proficiency (auto-synced from Logbook) and time your laparoscopic/suturing drills.',
           btn_add_skill: 'Add Skill',
-          obj_title: 'Personal Learning Objectives',
+          obj_title: 'Objectif d’Apprentissages',
           obj_sub: 'Set concrete operative milestones and track longitudinal residency growth.',
           btn_add_objective: 'New Objective',
           comp_title: 'Complications & Lessons Learned',
@@ -2943,7 +2953,7 @@ MICROSCOPIE : Remaniements fibro-inflammatoires cicatriciels bénins sans atypie
       function updateApiStatusBadge() {
         const key = getApiKey();
         const el = document.getElementById('api-key-status-label');
-        if (el) el.textContent = key ? 'Gemini AI Connected' : 'Set Gemini API Key';
+        if (el) el.textContent = key ? 'IA Gemini Connectée' : 'Clé API Gemini';
       }
 
       function showToast(msg) {
@@ -2960,7 +2970,7 @@ MICROSCOPIE : Remaniements fibro-inflammatoires cicatriciels bénins sans atypie
 
       function copyText(text) {
         if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(() => showToast('Copied to clipboard')).catch(() => fallbackCopy(text));
+          navigator.clipboard.writeText(text).then(() => showToast('Copié dans le presse-papiers')).catch(() => fallbackCopy(text));
         } else {
           fallbackCopy(text);
         }
@@ -2970,7 +2980,7 @@ MICROSCOPIE : Remaniements fibro-inflammatoires cicatriciels bénins sans atypie
         ta.value = text;
         document.body.appendChild(ta);
         ta.select();
-        try { document.execCommand('copy'); showToast('Copied to clipboard'); } catch (e) {}
+        try { document.execCommand('copy'); showToast('Copié dans le presse-papiers'); } catch (e) {}
         document.body.removeChild(ta);
       }
 
@@ -3316,12 +3326,12 @@ MICROSCOPIE : Remaniements fibro-inflammatoires cicatriciels bénins sans atypie
         const r1Pct = r1All.length ? Math.round((r1Mastered / r1All.length) * 100) : 0;
         document.getElementById('emc-r1-pct').textContent = r1Pct + '%';
         document.getElementById('emc-r1-bar').style.width = r1Pct + '%';
-        document.getElementById('emc-progress-summary').textContent = `${r1Mastered} / ${r1All.length} R1 essentials mastered · ${topics.length} EMC chapters indexed`;
+        document.getElementById('emc-progress-summary').textContent = `${r1Mastered} / ${r1All.length} indispensables R1 maîtrisés · ${topics.length} chapitres EMC indexés`;
 
         // Populate module dropdown
         const modSel = document.getElementById('emc-module-filter');
         const prevMod = modSel.value;
-        modSel.innerHTML = `<option value="all">All 14 EMC Modules</option>` +
+        modSel.innerHTML = `<option value="all">Les 14 Modules EMC</option>` +
           DEFAULT_EMC_FOLDERS.map(f => `<option value="${escapeHtml(f.code)}">${escapeHtml(f.code)}</option>`).join('');
         if (DEFAULT_EMC_FOLDERS.some(f => f.code === prevMod)) modSel.value = prevMod;
 
@@ -3377,7 +3387,7 @@ MICROSCOPIE : Remaniements fibro-inflammatoires cicatriciels bénins sans atypie
                 </div>
               </div>
               <div class="flex items-center gap-2">
-                <input type="text" data-emc-note="${escapeHtml(t.id)}" value="${escapeHtml(t.notes || '')}" placeholder="Add quick R1 takeaway or page note..." class="w-full px-3 py-1.5 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+                <input type="text" data-emc-note="${escapeHtml(t.id)}" value="${escapeHtml(t.notes || '')}" placeholder="Ajouter une note rapide ou un numéro de page EMC..." class="w-full px-3 py-1.5 text-xs rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 focus:outline-none focus:ring-2 focus:ring-blue-500" />
               </div>
             </div>
           `;
@@ -3405,7 +3415,7 @@ MICROSCOPIE : Remaniements fibro-inflammatoires cicatriciels bénins sans atypie
             (active ? 'bg-white dark:bg-slate-700 text-blue-600 dark:text-blue-400 shadow-sm' : 'text-slate-600 dark:text-slate-300');
         });
         document.getElementById('btn-generate-ai-text').textContent =
-          mode === 'cro' ? 'Generate Rapport de Bloc (CRO)' : 'Generate Fiche Opératoire';
+          mode === 'cro' ? 'Générer le Rapport de Bloc (CRO) (CRO)' : 'Générer la Fiche Opératoire';
       }
 
       // Auto-sync a newly logged case with matching skill competency
@@ -3480,14 +3490,14 @@ MICROSCOPIE : Remaniements fibro-inflammatoires cicatriciels bénins sans atypie
           ? Math.round(state.skills.reduce((acc, s) => acc + (Number(s.progress) || 0), 0) / state.skills.length)
           : 0;
         document.getElementById('kpi-overall-pct').textContent = avgSkill + '%';
-        document.getElementById('kpi-overall-sub').textContent = `${state.skills.length} tracked surgical skills`;
+        document.getElementById('kpi-overall-sub').textContent = `${state.skills.length} gestes suivis`;
         const circ = 2 * Math.PI * 26;
         document.getElementById('kpi-overall-ring').style.strokeDashoffset = circ * (1 - avgSkill / 100);
 
         const totalCases = state.cases.length;
         const totalMins = state.cases.reduce((acc, c) => acc + (Number(c.duration) || 0), 0);
         document.getElementById('kpi-total-cases').textContent = totalCases;
-        document.getElementById('kpi-total-hours').textContent = `${(totalMins / 60).toFixed(1)}h OR time`;
+        document.getElementById('kpi-total-hours').textContent = `${(totalMins / 60).toFixed(1)}h de bloc`;
 
         const perf = state.cases.filter(c => c.role === 'Performed').length;
         const asst = state.cases.filter(c => c.role === 'Assisted').length;
@@ -3509,8 +3519,8 @@ MICROSCOPIE : Remaniements fibro-inflammatoires cicatriciels bénins sans atypie
         document.getElementById('kpi-active-obj').textContent = activeObjs.length;
         document.getElementById('kpi-lessons-count').textContent = state.complications.length;
         document.getElementById('kpi-next-milestone').textContent = activeObjs[0]
-          ? `Next: ${activeObjs[0].title}`
-          : 'All current objectives achieved!';
+          ? `Prochain : ${activeObjs[0].title}`
+          : 'Tous vos objectifs actuels sont atteints !';
 
         const tbody = document.getElementById('dash-competency-tbody');
         if (state.skills.length === 0) {
@@ -3546,7 +3556,7 @@ MICROSCOPIE : Remaniements fibro-inflammatoires cicatriciels bénins sans atypie
         const recentWrap = document.getElementById('dash-recent-cases');
         const sorted = [...state.cases].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
         if (sorted.length === 0) {
-          recentWrap.innerHTML = `<div class="py-8 text-center text-xs text-slate-400">No operations logged yet.</div>`;
+          recentWrap.innerHTML = `<div class="py-8 text-center text-xs text-slate-400">Aucune intervention enregistrée.</div>`;
         } else {
           recentWrap.innerHTML = sorted.slice(0, 4).map(c => `
             <div class="p-3.5 rounded-xl border border-slate-100 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-start justify-between gap-3">
@@ -3621,10 +3631,10 @@ MICROSCOPIE : Remaniements fibro-inflammatoires cicatriciels bénins sans atypie
           data: {
             labels: months.length ? months : ['No Data'],
             datasets: [
-              { label: 'Observed', data: months.map(m => monthMap[m].Observed), backgroundColor: '#94a3b8', borderRadius: 4 },
-              { label: 'Assisted', data: months.map(m => monthMap[m].Assisted), backgroundColor: '#3b82f6', borderRadius: 4 },
-              { label: 'Performed', data: months.map(m => monthMap[m].Performed), backgroundColor: '#10b981', borderRadius: 4 },
-              { label: 'Practiced', data: months.map(m => monthMap[m].Practiced), backgroundColor: '#a855f7', borderRadius: 4 }
+              { label: 'Observé', data: months.map(m => monthMap[m].Observed), backgroundColor: '#94a3b8', borderRadius: 4 },
+              { label: 'Aide', data: months.map(m => monthMap[m].Assisted), backgroundColor: '#3b82f6', borderRadius: 4 },
+              { label: 'Opérateur', data: months.map(m => monthMap[m].Performed), backgroundColor: '#10b981', borderRadius: 4 },
+              { label: 'Simulation', data: months.map(m => monthMap[m].Practiced), backgroundColor: '#a855f7', borderRadius: 4 }
             ]
           },
           options: {
@@ -3644,7 +3654,7 @@ MICROSCOPIE : Remaniements fibro-inflammatoires cicatriciels bénins sans atypie
         const specSel = document.getElementById('log-filter-specialty');
         const prevSpec = specSel.value;
         const specs = [...new Set(state.cases.map(c => c.specialty).filter(Boolean))].sort();
-        specSel.innerHTML = `<option value="all">All Specialties</option>` + specs.map(s => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join('');
+        specSel.innerHTML = `<option value="all">Toutes les Spécialités</option>` + specs.map(s => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join('');
         if (specs.includes(prevSpec)) specSel.value = prevSpec;
 
         const q = (document.getElementById('log-search').value || '').trim().toLowerCase();
@@ -3667,7 +3677,7 @@ MICROSCOPIE : Remaniements fibro-inflammatoires cicatriciels bénins sans atypie
 
         const container = document.getElementById('logbook-list');
         if (filtered.length === 0) {
-          container.innerHTML = `<div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-10 text-center"><p class="text-sm font-medium text-slate-500 dark:text-slate-400">No operations match the current filters.</p></div>`;
+          container.innerHTML = `<div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-10 text-center"><p class="text-sm font-medium text-slate-500 dark:text-slate-400">Aucune intervention ne correspond aux filtres.</p></div>`;
           return;
         }
 
@@ -3731,7 +3741,7 @@ MICROSCOPIE : Remaniements fibro-inflammatoires cicatriciels bénins sans atypie
         const typeSel = document.getElementById('cro-lib-type-filter');
         const prevType = typeSel.value;
         const types = [...new Set(state.cros.map(x => x.surgeryType).filter(Boolean))].sort();
-        typeSel.innerHTML = `<option value="all">All Surgery Types (${state.cros.length})</option>` +
+        typeSel.innerHTML = `<option value="all">Toutes les chirurgies (${state.cros.length})</option>` +
           types.map(t => `<option value="${escapeHtml(t)}">${escapeHtml(t)}</option>`).join('');
         if (types.includes(prevType)) typeSel.value = prevType;
 
@@ -3749,7 +3759,7 @@ MICROSCOPIE : Remaniements fibro-inflammatoires cicatriciels bénins sans atypie
 
         const container = document.getElementById('cro-library-container');
         if (filtered.length === 0) {
-          container.innerHTML = `<div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-10 text-center text-sm text-slate-400">No saved Rapports de Bloc match your filter. Generate one above and click "Save to CRO Library".</div>`;
+          container.innerHTML = `<div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-10 text-center text-sm text-slate-400">No saved Rapports de Bloc match your filter. Generate one above and click "Enregistrer dans Mes CRO".</div>`;
           return;
         }
 
@@ -3782,7 +3792,7 @@ MICROSCOPIE : Remaniements fibro-inflammatoires cicatriciels bénins sans atypie
                       <div class="text-[11px] text-slate-500 mt-0.5">${escapeHtml(r.date)} · ${escapeHtml(r.approach || 'Standard')} · ${(r.lang || 'fr').toUpperCase()}</div>
                     </div>
                     <div class="flex items-center gap-1.5 shrink-0">
-                      <button type="button" data-load-cro="${escapeHtml(r.id)}" class="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800">Load in Editor</button>
+                      <button type="button" data-load-cro="${escapeHtml(r.id)}" class="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800">Ouvrir dans l’éditeur</button>
                       <button type="button" data-copy-cro="${escapeHtml(r.id)}" class="p-1.5 rounded-lg text-slate-400 hover:text-blue-600 hover:bg-blue-50 dark:hover:bg-blue-950/50" title="Copy"><i data-lucide="copy" class="w-4 h-4"></i></button>
                       <button type="button" data-print-cro="${escapeHtml(r.id)}" class="p-1.5 rounded-lg text-slate-400 hover:text-teal-600 hover:bg-teal-50 dark:hover:bg-teal-950/50" title="Print"><i data-lucide="printer" class="w-4 h-4"></i></button>
                       <button type="button" data-delete-cro="${escapeHtml(r.id)}" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/50" title="Delete"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
@@ -3833,7 +3843,7 @@ Surveillance des constantes, du pansement et de la reprise du transit. Antalgiqu
           }
           return `OPERATIVE REPORT (CRO)
 Procedure: ${surgery}
-Approach: ${approach} | Context: ${urgency}
+Approach: ${approach} | Contexte : ${urgency}
 Date: ${new Date().toISOString().slice(0, 10)}
 
 1. ANESTHESIA & POSITIONING
@@ -3880,7 +3890,7 @@ Optique 30° / boîte viscérale, pince bipolaire, crochet monopolaire, aspirati
 Identifier les pédicules vasculaires et organes de voisinage avant toute section. En cas d'anatomie figée ou de doute anatomique : appeler le senior et ne pas hésiter à convertir ou réaliser un geste de sauvetage.`;
           }
           return `PRE-SCRUB OPERATIVE CARD (FICHE OPÉRATOIRE) — ${surgery.toUpperCase()}
-Approach: ${approach} | Context: ${urgency}
+Approach: ${approach} | Contexte : ${urgency}
 
 1. PATIENT POSITIONING
 Supine with appropriate tilt/table positioning for ${surgery} (${approach}), pressure points padded, antibiotics given before skin incision.
@@ -3936,14 +3946,14 @@ Protect adjacent neurovascular and visceral structures. If anatomy is frozen or 
           ? `You are a senior visceral surgeon. Write a clean, professional, hospital-ready ${lang === 'fr' ? 'Compte Rendu Opératoire (CRO) in French' : 'Operative Report in English'} (strictly anonymized, no patient name or ID).
 Surgery: ${surgery}
 Approach: ${approach}
-Context: ${urgency}
+Contexte : ${urgency}
 Drainage/Closure notes: ${drain || 'Standard'}
 Resident's brief intraoperative notes: ${details || 'Standard uncomplicated procedure'}
 Structure cleanly with numbered sections: Indication, Installation & Anesthésie, Voie d'abord, Exploration, Geste opératoire étape par étape, Hémostase & Drainage, Fermeture, Pièce opératoire, Consignes post-opératoires. Plain text only (no markdown asterisks).`
           : `You are a senior visceral surgeon. Write a concise, high-yield pre-scrub ${lang === 'fr' ? 'Fiche Opératoire in French' : 'Operative Briefing Card in English'} for a surgery resident.
 Surgery: ${surgery}
 Approach: ${approach}
-Context: ${urgency}
+Contexte : ${urgency}
 Extra notes: ${details || 'Standard'}
 Include numbered sections: 1. Installation, 2. Trocarts / Voie d'abord, 3. Matériel à demander à l'IBODE, 4. Temps opératoires clés, 5. Repères anatomiques & Zones à risque, 6. Pièges & Critères de Bail-out. Plain text only (no markdown asterisks).`;
 
@@ -4036,12 +4046,12 @@ Include numbered sections: 1. Installation, 2. Trocarts / Voie d'abord, 3. Maté
                 <div><div class="font-bold text-slate-600 dark:text-slate-300">${counts.Observed + counts.Practiced}</div><div class="text-[10px] text-slate-500 dark:text-slate-400">Obs / Sim</div></div>
               </div>
 
-              ${s.nextStep ? `<p class="text-xs text-slate-600 dark:text-slate-400"><span class="font-semibold text-slate-800 dark:text-slate-200">Next milestone:</span> ${escapeHtml(s.nextStep)}</p>` : ''}
+              ${s.nextStep ? `<p class="text-xs text-slate-600 dark:text-slate-400"><span class="font-semibold text-slate-800 dark:text-slate-200">Prochain palier :</span> ${escapeHtml(s.nextStep)}</p>` : ''}
 
               <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
                 <div class="flex items-center gap-1.5">
-                  <button type="button" data-bump-skill="${escapeHtml(s.id)}" class="px-2.5 py-1.5 rounded-lg bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 text-xs font-semibold hover:bg-blue-100 dark:hover:bg-blue-900/60 transition">+5% Practice</button>
-                  <button type="button" data-edit-skill="${escapeHtml(s.id)}" class="px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition">Edit</button>
+                  <button type="button" data-bump-skill="${escapeHtml(s.id)}" class="px-2.5 py-1.5 rounded-lg bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300 text-xs font-semibold hover:bg-blue-100 dark:hover:bg-blue-900/60 transition">+5 % Pratique</button>
+                  <button type="button" data-edit-skill="${escapeHtml(s.id)}" class="px-2.5 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition">Modifier</button>
                 </div>
                 <div class="flex items-center gap-1">
                   ${hasAnat ? `<button type="button" data-open-anatomy="${escapeHtml(s.anatomyId)}" class="p-1.5 rounded-lg text-teal-600 dark:text-teal-400 hover:bg-teal-50 dark:hover:bg-teal-950/60" title="View Fiche"><i data-lucide="layers" class="w-4 h-4"></i></button>` : ''}
@@ -4058,10 +4068,10 @@ Include numbered sections: 1. Installation, 2. Trocarts / Voie d'abord, 3. Maté
         const sessions = [...state.labSessions].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
         if (sessions.length === 0) {
           list.innerHTML = `<p class="text-xs text-slate-400 py-4 text-center">No dry-lab sessions logged yet. Start the timer to record your first drill.</p>`;
-          document.getElementById('lab-best-time').textContent = 'Best: —';
+          document.getElementById('lab-best-time').textContent = 'Record : —';
         } else {
           const best = Math.min(...sessions.map(s => s.secPerRep || 9999));
-          document.getElementById('lab-best-time').textContent = `Best: ${best}s / rep`;
+          document.getElementById('lab-best-time').textContent = `Record : ${best}s / rép`;
           list.innerHTML = sessions.slice(0, 6).map(l => `
             <div class="p-3 rounded-xl border border-slate-100 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between gap-3">
               <div class="min-w-0">
@@ -4092,7 +4102,7 @@ Include numbered sections: 1. Installation, 2. Trocarts / Voie d'abord, 3. Maté
           data: {
             labels: ordered.length ? ordered.map(s => s.date) : ['No Data'],
             datasets: [{
-              label: 'Seconds / Rep',
+              label: 'Secondes / Rép',
               data: ordered.length ? ordered.map(s => s.secPerRep) : [0],
               borderColor: '#9333ea',
               backgroundColor: 'rgba(147,51,234,0.12)',
@@ -4200,11 +4210,11 @@ Include numbered sections: 1. Installation, 2. Trocarts / Voie d'abord, 3. Maté
               </div>
               <button type="button" data-delete-comp="${escapeHtml(m.id)}" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/50 shrink-0"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
             </div>
-            ${m.context ? `<p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed"><span class="font-semibold text-slate-800 dark:text-slate-200">Context:</span> ${escapeHtml(m.context)}</p>` : ''}
+            ${m.context ? `<p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed"><span class="font-semibold text-slate-800 dark:text-slate-200">Contexte :</span> ${escapeHtml(m.context)}</p>` : ''}
             <div class="rounded-xl bg-amber-50/80 dark:bg-amber-950/30 border border-amber-200/80 dark:border-amber-800/60 p-3.5 flex items-start gap-2.5">
               <i data-lucide="lightbulb" class="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5"></i>
               <div class="text-xs text-amber-950 dark:text-amber-200 leading-relaxed">
-                <span class="font-bold block mb-0.5">Lesson Learned &amp; Prevention Rule</span>
+                <span class="font-bold block mb-0.5">Leçon Apprise &amp; Règle de Prévention</span>
                 ${escapeHtml(m.lesson)}
               </div>
             </div>
@@ -4435,7 +4445,7 @@ Include numbered sections: 1. Installation, 2. Trocarts / Voie d'abord, 3. Maté
       }
 
       function populateAnatomySelects() {
-        const opts = `<option value="">None</option>` + state.anatomy.map(a => `<option value="${escapeHtml(a.id)}">${escapeHtml(a.procedure)} — ${escapeHtml(a.title)}</option>`).join('');
+        const opts = `<option value="">Aucune</option>` + state.anatomy.map(a => `<option value="${escapeHtml(a.id)}">${escapeHtml(a.procedure)} — ${escapeHtml(a.title)}</option>`).join('');
         document.getElementById('case-anatomy').innerHTML = opts;
         document.getElementById('skill-anatomy').innerHTML = opts;
       }
@@ -4754,7 +4764,7 @@ Include numbered sections: 1. Installation, 2. Trocarts / Voie d'abord, 3. Maté
           if (item) {
             item.pearls = document.getElementById('anat-pearl-edit').value.trim();
             saveState();
-            showToast('Personal surgical pearls saved');
+            showToast('Astuces de bloc enregistrées');
           }
           return;
         }
@@ -4816,7 +4826,7 @@ Include numbered sections: 1. Installation, 2. Trocarts / Voie d'abord, 3. Maté
         if (editCaseBtn) {
           const c = state.cases.find(x => x.id === editCaseBtn.getAttribute('data-edit-case'));
           if (c) {
-            document.getElementById('modal-case-title').textContent = 'Edit Surgical Operation';
+            document.getElementById('modal-case-title').textContent = 'Modifier l’Intervention';
             document.getElementById('case-id').value = c.id;
             document.getElementById('case-procedure').value = c.procedure;
             document.getElementById('case-date').value = c.date;
@@ -4852,7 +4862,7 @@ Include numbered sections: 1. Installation, 2. Trocarts / Voie d'abord, 3. Maté
           state.cases = state.cases.filter(c => c.id !== delCaseBtn.getAttribute('data-delete-case'));
           saveState();
           renderAll();
-          showToast('Operation removed');
+          showToast('Intervention supprimée');
           return;
         }
 
@@ -4878,7 +4888,7 @@ Include numbered sections: 1. Installation, 2. Trocarts / Voie d'abord, 3. Maté
         if (editSkillBtn) {
           const s = state.skills.find(x => x.id === editSkillBtn.getAttribute('data-edit-skill'));
           if (s) {
-            document.getElementById('modal-skill-title').textContent = 'Edit Surgical Skill';
+            document.getElementById('modal-skill-title').textContent = 'Modifier le Geste';
             document.getElementById('skill-id').value = s.id;
             document.getElementById('skill-name').value = s.name;
             document.getElementById('skill-specialty').value = s.specialty;
@@ -5020,7 +5030,7 @@ Include numbered sections: 1. Installation, 2. Trocarts / Voie d'abord, 3. Maté
         tempCaseAnapathImg = '';
         document.getElementById('case-cro-img-preview').classList.add('hidden');
         document.getElementById('case-anapath-img-preview').classList.add('hidden');
-        document.getElementById('modal-case-title').textContent = 'Log Surgical Operation';
+        document.getElementById('modal-case-title').textContent = 'Enregistrer une Intervention';
         document.getElementById('case-date').value = new Date().toISOString().slice(0, 10);
         document.querySelectorAll('.case-step-cb').forEach(cb => { cb.checked = false; });
         openModal('modal-case');
@@ -5031,7 +5041,7 @@ Include numbered sections: 1. Installation, 2. Trocarts / Voie d'abord, 3. Maté
       document.getElementById('btn-new-skill').addEventListener('click', () => {
         document.getElementById('form-skill').reset();
         document.getElementById('skill-id').value = '';
-        document.getElementById('modal-skill-title').textContent = 'Add Surgical Skill';
+        document.getElementById('modal-skill-title').textContent = 'Ajouter un Geste Chirurgical';
         document.getElementById('skill-progress').value = 40;
         document.getElementById('skill-progress-val').textContent = '40%';
         openModal('modal-skill');
@@ -5217,7 +5227,7 @@ Include numbered sections: 1. Installation, 2. Trocarts / Voie d'abord, 3. Maté
         showToast('Case logged — ready to generate AI CRO');
       });
 
-      // Incision Import Handlers
+      // Importer Incision Handlers
       document.getElementById('btn-incision-to-log').addEventListener('click', () => {
         const parsed = parseIncisionInput(document.getElementById('incision-paste-input').value);
         if (!parsed) { showToast('Paste Incision text or JSON first'); return; }
@@ -5372,7 +5382,7 @@ Include numbered sections: 1. Installation, 2. Trocarts / Voie d'abord, 3. Maté
         saveState();
         closeModal('modal-case');
         renderAll();
-        showToast(idx >= 0 ? 'Operation updated' : 'Operation saved & skill synced');
+        showToast(idx >= 0 ? 'Intervention mise à jour' : 'Intervention enregistrée & compétence synchronisée');
       });
 
       document.getElementById('form-skill').addEventListener('submit', (e) => {
@@ -5394,7 +5404,7 @@ Include numbered sections: 1. Installation, 2. Trocarts / Voie d'abord, 3. Maté
         saveState();
         closeModal('modal-skill');
         renderAll();
-        showToast('Skill competency saved');
+        showToast('Compétence enregistrée');
       });
 
       document.getElementById('form-objective').addEventListener('submit', (e) => {
@@ -5410,7 +5420,7 @@ Include numbered sections: 1. Installation, 2. Trocarts / Voie d'abord, 3. Maté
         saveState();
         closeModal('modal-objective');
         renderAll();
-        showToast('Learning objective added');
+        showToast('Objectif ajouté');
       });
 
       document.getElementById('form-complication').addEventListener('submit', (e) => {
@@ -5428,7 +5438,7 @@ Include numbered sections: 1. Installation, 2. Trocarts / Voie d'abord, 3. Maté
         saveState();
         closeModal('modal-complication');
         renderAll();
-        showToast('M&M lesson logged');
+        showToast('Leçon RMM enregistrée');
       });
 
       document.getElementById('form-anatomy').addEventListener('submit', (e) => {
@@ -5463,7 +5473,7 @@ Include numbered sections: 1. Installation, 2. Trocarts / Voie d'abord, 3. Maté
         a.download = `surgtrack-backup-${new Date().toISOString().slice(0, 10)}.json`;
         a.click();
         URL.revokeObjectURL(url);
-        showToast('JSON backup exported');
+        showToast('Sauvegarde JSON exportée');
       });
 
       document.getElementById('btn-export-csv').addEventListener('click', () => {
@@ -5479,7 +5489,7 @@ Include numbered sections: 1. Installation, 2. Trocarts / Voie d'abord, 3. Maté
         a.download = `surgical-logbook-${new Date().toISOString().slice(0, 10)}.csv`;
         a.click();
         URL.revokeObjectURL(url);
-        showToast('Logbook CSV exported');
+        showToast('Carnet CSV exporté');
       });
 
       document.getElementById('input-import-json').addEventListener('change', (e) => {
@@ -5517,7 +5527,7 @@ Include numbered sections: 1. Installation, 2. Trocarts / Voie d'abord, 3. Maté
         applyLang();
         renderAll();
         closeModal('modal-data');
-        showToast('Demo data restored');
+        showToast('Données de démonstration restaurées');
       });
 
       document.getElementById('btn-clear-all').addEventListener('click', () => {
@@ -5530,7 +5540,7 @@ Include numbered sections: 1. Installation, 2. Trocarts / Voie d'abord, 3. Maté
         saveState();
         renderAll();
         closeModal('modal-data');
-        showToast('All logs cleared — ready for your own cases');
+        showToast('Carnet vidé — prêt pour vos propres cas');
       });
 
       // Case & Example Photo Upload Listeners (Auto-Compressed JPEG)
