@@ -1,4 +1,4 @@
-const CACHE_NAME = 'surgtrack-pwa-v9';
+const CACHE_NAME = 'surgtrack-pwa-v11';
 const CORE_ASSETS = [
   './',
   './index.html',

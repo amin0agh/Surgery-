@@ -106,6 +106,10 @@
         <button id="btn-data" type="button" title="Backup, PDF & Importer Incision" class="p-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-700 transition">
           <i data-lucide="database" class="w-4 h-4"></i>
         </button>
+        <button id="btn-scan-cro-top" type="button" title="Scanner une photo CRO/Anapath par IA" class="px-2.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold shadow-sm flex items-center gap-1 transition">
+          <i data-lucide="camera" class="w-3.5 h-3.5"></i>
+          <span class="hidden md:inline">Scan CRO</span>
+        </button>
         <button id="btn-quick-log-top" type="button" title="Ajout Rapide Post-Bloc (15s)" class="px-2.5 py-2 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-semibold shadow-sm flex items-center gap-1 transition">
           <i data-lucide="zap" class="w-3.5 h-3.5"></i>
           <span class="hidden sm:inline" data-i18n="btn_quick_log">Quick Log</span>
@@ -335,6 +339,9 @@
           <p class="text-sm text-slate-500 dark:text-slate-400" data-i18n="logbook_sub">Every operation logged with Zwisch supervision level, steps performed, and linked CROs.</p>
         </div>
         <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <button id="btn-scan-cro-log" type="button" class="px-3 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold shadow-sm flex items-center gap-1.5 transition">
+            <i data-lucide="camera" class="w-4 h-4"></i>Scan CRO IA
+          </button>
           <button id="btn-import-incision-log" type="button" class="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-semibold flex items-center gap-1.5 transition">
             <i data-lucide="arrow-down-to-line" class="w-4 h-4 text-blue-600"></i>Importer Incision
           </button>
@@ -1040,6 +1047,14 @@
                 <label class="block text-[11px] font-semibold text-slate-600 dark:text-slate-300 mb-1">ATCD (Antécédents)</label>
                 <input id="case-patient-atcd" type="text" placeholder="HTA, DT2, opéré..." class="w-full px-3 py-1.5 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800" />
               </div>
+              <div class="sm:col-span-6">
+                <label class="block text-[11px] font-semibold text-slate-600 dark:text-slate-300 mb-1">Diagnostic (Clinique / Pré-op / Post-op)</label>
+                <input id="case-diagnosis" type="text" placeholder="ex : ADK du bas rectum cT3N1M0 post-RCT, KC sein droit T2N1, Appendicite rétro-caecale..." class="w-full px-3 py-1.5 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800" />
+              </div>
+              <div class="sm:col-span-6">
+                <label class="block text-[11px] font-semibold text-slate-600 dark:text-slate-300 mb-1">Conclusions des Imageries (Écho / TDM TAP / IRM / Endoscopie)</label>
+                <textarea id="case-imaging" rows="2" placeholder="ex : TDM TAP : masse caecale sténosante sans métastase hépatique ni pulmonaire ; IRM : CRM libre 4 mm ; Écho : ACR 5..." class="w-full px-3 py-1.5 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800"></textarea>
+              </div>
             </div>
           </div>
 
@@ -1174,7 +1189,12 @@
 
           <!-- CRO & Anapath Images + Anapath Result -->
           <div class="sm:col-span-2 rounded-xl border border-teal-200/80 dark:border-teal-900/60 bg-teal-50/40 dark:bg-teal-950/20 p-3.5 space-y-3">
-            <span class="text-[11px] font-bold uppercase tracking-wider text-teal-700 dark:text-teal-300 block">Pièces Jointes : Photo Rapport de Bloc (CRO) &amp; Anapath</span>
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-teal-700 dark:text-teal-300">Pièces Jointes : Photo CRO &amp; Anapath</span>
+              <button type="button" id="btn-autofill-case-from-img" class="px-2.5 py-1 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-semibold flex items-center gap-1 transition">
+                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>Remplir par IA depuis les photos
+              </button>
+            </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div class="space-y-1.5">
                 <label class="block text-[11px] font-semibold text-slate-600 dark:text-slate-300">Photo Rapport de Bloc (CRO)</label>
@@ -1193,9 +1213,15 @@
                 </div>
               </div>
             </div>
-            <div>
-              <label class="block text-[11px] font-semibold text-slate-600 dark:text-slate-300 mb-1">Résumé Anapath (Texte / pTNM)</label>
-              <input id="case-anapath-text" type="text" placeholder="ex: ADK lieberkühnien bien différencié pT3N1aM0, marges R0..." class="w-full px-3 py-1.5 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800" />
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-600 dark:text-slate-300 mb-1">Résumé Anapath (Histologie / pTNM / Marges)</label>
+                <textarea id="case-anapath-text" rows="2" placeholder="ex : ADK lieberkühnien bien différencié pT3N1aM0, marges R0, 2N+/16..." class="w-full px-3 py-1.5 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800"></textarea>
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-slate-600 dark:text-slate-300 mb-1">Immunohistochimie (IHC) &amp; Biologie Moléculaire</label>
+                <textarea id="case-ihc" rows="2" placeholder="ex : RE 90%, RP 70%, HER2 0, Ki67 18% (Luminal A) · ou MSS/pMMR, RAS/BRAF WT, CD117+..." class="w-full px-3 py-1.5 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800"></textarea>
+              </div>
             </div>
           </div>
         </div>
@@ -1635,6 +1661,97 @@
       </div>
       <div class="p-4 overflow-auto flex-1 flex items-center justify-center bg-slate-100 dark:bg-slate-950">
         <img id="lightbox-img" src="" alt="Zoom" class="max-w-full max-h-[78vh] object-contain rounded-lg shadow" />
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Modal 12: Scan Rapide CRO & Anapath (IA Vision -> Auto-Création Profil + Synchro Compétences) -->
+  <div id="modal-scan-cro" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop overflow-y-auto">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-2xl w-full max-w-xl my-auto max-h-[92vh] flex flex-col">
+      <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-xl bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
+            <i data-lucide="camera" class="w-4 h-4"></i>
+          </div>
+          <div>
+            <h3 class="text-base font-bold text-slate-900 dark:text-white">Scan Rapide CRO &amp; Anapath (IA)</h3>
+            <p class="text-[11px] text-slate-500">Photographiez le CRO / Anapath → crée le profil &amp; met à jour votre progression</p>
+          </div>
+        </div>
+        <button type="button" data-close-modal="modal-scan-cro" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <div class="p-6 overflow-y-auto space-y-4">
+        <div id="scan-api-warning" class="hidden rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800 p-3 flex items-center justify-between gap-2 text-xs text-amber-900 dark:text-amber-200">
+          <span>Ajoutez votre clé API Gemini pour activer la lecture automatique des photos.</span>
+          <button type="button" id="btn-scan-open-api" class="px-3 py-1 rounded-lg bg-amber-600 text-white font-semibold shrink-0">Configurer Clé</button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-3.5 space-y-2">
+            <label class="block text-xs font-bold text-slate-700 dark:text-slate-200">1. Photo Rapport de Bloc (CRO)</label>
+            <input id="scan-cro-input" type="file" accept="image/*" class="w-full text-xs text-slate-500 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-indigo-600 file:text-white hover:file:bg-indigo-700" />
+            <div id="scan-cro-preview" class="hidden relative">
+              <img id="scan-cro-thumb" src="" alt="Scan CRO" class="w-full h-32 object-cover rounded-lg border border-slate-200 dark:border-slate-700" />
+              <button type="button" id="btn-clear-scan-cro" class="absolute top-1 right-1 px-2 py-0.5 rounded bg-rose-600 text-white text-[10px] font-bold">✕</button>
+            </div>
+          </div>
+
+          <div class="rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 p-3.5 space-y-2">
+            <label class="block text-xs font-bold text-slate-700 dark:text-slate-200">2. Photo Anapath (Optionnel)</label>
+            <input id="scan-anapath-input" type="file" accept="image/*" class="w-full text-xs text-slate-500 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-teal-600 file:text-white hover:file:bg-teal-700" />
+            <div id="scan-anapath-preview" class="hidden relative">
+              <img id="scan-anapath-thumb" src="" alt="Scan Anapath" class="w-full h-32 object-cover rounded-lg border border-slate-200 dark:border-slate-700" />
+              <button type="button" id="btn-clear-scan-anapath" class="absolute top-1 right-1 px-2 py-0.5 rounded bg-rose-600 text-white text-[10px] font-bold">✕</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Votre Rôle sur ce cas</label>
+            <select id="scan-role" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
+              <option value="Performed">Opérateur principal</option>
+              <option value="Assisted" selected>Aide opératoire</option>
+              <option value="Observed">Observé</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Supervision (Zwisch)</label>
+            <select id="scan-zwisch" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
+              <option value="Show & Tell">1. Démonstration</option>
+              <option value="Active Help" selected>2. Aide active</option>
+              <option value="Passive Help">3. Aide passive</option>
+              <option value="Supervision Only">4. Autonome</option>
+            </select>
+          </div>
+        </div>
+
+        <label class="inline-flex items-center gap-2 text-xs text-slate-600 dark:text-slate-300 cursor-pointer">
+          <input id="scan-save-cro-lib" type="checkbox" checked class="rounded text-indigo-600" />
+          <span>Sauvegarder aussi le texte extrait dans <strong>Mes CRO</strong></span>
+        </label>
+
+        <button type="button" id="btn-run-scan-ai" class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-indigo-600 to-blue-600 hover:from-indigo-700 hover:to-blue-700 text-white text-sm font-bold shadow-sm flex items-center justify-center gap-2 transition">
+          <i data-lucide="sparkles" class="w-4 h-4"></i>
+          <span id="btn-run-scan-ai-label">Analyser les Photos &amp; Créer le Profil Automatiquement</span>
+        </button>
+
+        <!-- Result Summary Card -->
+        <div id="scan-result-box" class="hidden rounded-2xl border border-emerald-200 dark:border-emerald-800 bg-emerald-50/60 dark:bg-emerald-950/30 p-4 space-y-3">
+          <div class="flex items-center gap-2 text-emerald-700 dark:text-emerald-300 font-bold text-sm">
+            <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+            <span>Profil créé &amp; progression chirurgicale mise à jour !</span>
+          </div>
+          <div id="scan-result-details" class="text-xs text-slate-700 dark:text-slate-200 space-y-1"></div>
+          <div class="flex items-center justify-between gap-2 pt-2 border-t border-emerald-200/70 dark:border-emerald-800/60">
+            <button type="button" id="btn-scan-edit-created" class="px-3 py-1.5 rounded-lg border border-emerald-300 dark:border-emerald-700 text-xs font-semibold text-emerald-800 dark:text-emerald-200 hover:bg-emerald-100 dark:hover:bg-emerald-900/40">Vérifier / Modifier</button>
+            <button type="button" id="btn-scan-another" class="px-3.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold">Scanner un autre cas →</button>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -3420,13 +3537,28 @@ MICROSCOPIE : Remaniements fibro-inflammatoires cicatriciels bénins sans atypie
 
       // Auto-sync a newly logged case with matching skill competency
       function autoSyncSkillFromCase(entry) {
-        if (!entry || !entry.procedure) return;
+        if (!entry || !entry.procedure) return null;
         const lower = entry.procedure.toLowerCase();
-        const skill = state.skills.find(s =>
+        let skill = state.skills.find(s =>
           s.name.toLowerCase().includes(lower) || lower.includes(s.name.toLowerCase())
         );
-        if (!skill) return;
         const delta = entry.role === 'Performed' ? 6 : entry.role === 'Practiced' ? 5 : entry.role === 'Assisted' ? 4 : 2;
+        if (!skill) {
+          const baseProg = entry.role === 'Performed' ? 40 : entry.role === 'Assisted' ? 25 : 15;
+          const matchedAnat = findMatchingAnatomy(entry.procedure);
+          skill = {
+            id: 's_' + Date.now(),
+            name: entry.procedure,
+            specialty: entry.specialty || (matchedAnat ? matchedAnat.specialty : 'Visceral / Digestive'),
+            experience: entry.role || 'Assisted',
+            level: baseProg >= 45 ? 'Developing' : 'Beginner',
+            progress: baseProg,
+            anatomyId: entry.anatomyId || (matchedAnat ? matchedAnat.id : ''),
+            nextStep: 'Continuer la progression supervisée sur ce geste'
+          };
+          state.skills.push(skill);
+          return skill;
+        }
         skill.progress = Math.min(100, (Number(skill.progress) || 0) + delta);
         const rank = { Observed: 1, Practiced: 2, Assisted: 3, Performed: 4 };
         if ((rank[entry.role] || 0) > (rank[skill.experience] || 0)) {
@@ -3435,6 +3567,7 @@ MICROSCOPIE : Remaniements fibro-inflammatoires cicatriciels bénins sans atypie
         if (skill.progress >= 90) skill.level = 'Autonomous';
         else if (skill.progress >= 75) skill.level = 'Proficient';
         else if (skill.progress >= 45) skill.level = 'Developing';
+        return skill;
       }
 
       function roleBadgeClass(role) {
@@ -3668,7 +3801,7 @@ MICROSCOPIE : Remaniements fibro-inflammatoires cicatriciels bénins sans atypie
             if (fRole !== 'all' && c.role !== fRole) return false;
             if (fApp !== 'all' && c.approach !== fApp) return false;
             if (q) {
-              const hay = `${c.procedure} ${c.specialty} ${c.technique} ${c.notes} ${c.senior} ${c.zwisch || ''} ${(c.steps || []).join(' ')}`.toLowerCase();
+              const hay = `${c.procedure} ${c.specialty} ${c.diagnosis || ''} ${c.imaging || ''} ${c.anapathText || ''} ${c.ihc || ''} ${c.patientName || ''} ${c.patientAtcd || ''} ${c.technique} ${c.notes} ${c.senior} ${c.zwisch || ''} ${(c.steps || []).join(' ')}`.toLowerCase();
               if (!hay.includes(q)) return false;
             }
             return true;
@@ -3714,17 +3847,28 @@ MICROSCOPIE : Remaniements fibro-inflammatoires cicatriciels bénins sans atypie
                   ${steps.map(st => `<span class="px-2 py-0.5 rounded-md bg-emerald-50/70 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 text-[11px] font-medium">✓ ${escapeHtml(st)}</span>`).join('')}
                 </div>
               ` : ''}
-              ${(c.patientName || c.patientAge || c.patientAtcd) ? `
-                <div class="mt-2.5 flex flex-wrap items-center gap-2 text-xs bg-blue-50/70 dark:bg-blue-950/30 border border-blue-200/70 dark:border-blue-900/50 rounded-xl px-3 py-2 text-blue-950 dark:text-blue-200">
-                  <span class="font-bold">Patient :</span>
-                  ${c.patientName ? `<span>${escapeHtml(c.patientName)}</span>` : ''}
-                  ${c.patientAge ? `<span class="px-1.5 py-0.5 rounded bg-white/80 dark:bg-slate-800 font-semibold">${escapeHtml(c.patientAge)} ans</span>` : ''}
-                  ${c.patientAtcd ? `<span class="text-slate-600 dark:text-slate-300">· <strong>ATCD :</strong> ${escapeHtml(c.patientAtcd)}</span>` : ''}
+              ${(c.patientName || c.patientAge || c.patientAtcd || c.diagnosis) ? `
+                <div class="mt-2.5 space-y-1 text-xs bg-blue-50/70 dark:bg-blue-950/30 border border-blue-200/70 dark:border-blue-900/50 rounded-xl px-3.5 py-2.5 text-blue-950 dark:text-blue-200">
+                  ${(c.patientName || c.patientAge || c.patientAtcd) ? `
+                    <div class="flex flex-wrap items-center gap-2">
+                      <span class="font-bold">Patient :</span>
+                      ${c.patientName ? `<span>${escapeHtml(c.patientName)}</span>` : ''}
+                      ${c.patientAge ? `<span class="px-1.5 py-0.5 rounded bg-white/80 dark:bg-slate-800 font-semibold">${escapeHtml(c.patientAge)} ans</span>` : ''}
+                      ${c.patientAtcd ? `<span class="text-slate-600 dark:text-slate-300">· <strong>ATCD :</strong> ${escapeHtml(c.patientAtcd)}</span>` : ''}
+                    </div>
+                  ` : ''}
+                  ${c.diagnosis ? `<div><strong class="text-blue-800 dark:text-blue-300">Diagnostic :</strong> ${escapeHtml(c.diagnosis)}</div>` : ''}
                 </div>
               ` : ''}
+              ${c.imaging ? `<div class="mt-2 text-xs bg-indigo-50/60 dark:bg-indigo-950/30 border border-indigo-200/70 dark:border-indigo-900/50 rounded-xl px-3.5 py-2 text-indigo-950 dark:text-indigo-200"><strong>Imagerie :</strong> ${escapeHtml(c.imaging)}</div>` : ''}
               ${c.technique ? `<div class="mt-3 text-xs bg-slate-50 dark:bg-slate-800/70 rounded-xl px-3.5 py-2.5 text-slate-700 dark:text-slate-200"><span class="font-semibold text-slate-900 dark:text-white">Technique :</span> ${escapeHtml(c.technique)}</div>` : ''}
               ${c.notes ? `<p class="mt-2.5 text-xs text-slate-600 dark:text-slate-400 leading-relaxed">${escapeHtml(c.notes)}</p>` : ''}
-              ${c.anapathText ? `<div class="mt-2.5 text-xs bg-teal-50/70 dark:bg-teal-950/30 border border-teal-200/70 dark:border-teal-900/50 rounded-xl px-3 py-2 text-teal-950 dark:text-teal-200"><strong>Anapath :</strong> ${escapeHtml(c.anapathText)}</div>` : ''}
+              ${(c.anapathText || c.ihc) ? `
+                <div class="mt-2.5 space-y-1 text-xs bg-teal-50/70 dark:bg-teal-950/30 border border-teal-200/70 dark:border-teal-900/50 rounded-xl px-3.5 py-2.5 text-teal-950 dark:text-teal-200">
+                  ${c.anapathText ? `<div><strong>Anapath :</strong> ${escapeHtml(c.anapathText)}</div>` : ''}
+                  ${c.ihc ? `<div><strong class="text-purple-700 dark:text-purple-300">IHC / Moléculaire :</strong> ${escapeHtml(c.ihc)}</div>` : ''}
+                </div>
+              ` : ''}
               ${(c.croImg || c.anapathImg) ? `
                 <div class="mt-3 flex flex-wrap gap-3">
                   ${c.croImg ? `<div class="space-y-1"><span class="block text-[10px] font-bold uppercase text-blue-600 dark:text-blue-400">Photo CRO</span><img src="${c.croImg}" data-zoom-img="CRO — ${escapeHtml(c.procedure)}" alt="Photo CRO" class="w-28 h-20 object-cover rounded-lg border border-slate-200 dark:border-slate-700 cursor-pointer hover:opacity-90" /></div>` : ''}
@@ -4841,6 +4985,9 @@ Include numbered sections: 1. Installation, 2. Trocarts / Voie d'abord, 3. Maté
             document.getElementById('case-patient-name').value = c.patientName || '';
             document.getElementById('case-patient-age').value = c.patientAge || '';
             document.getElementById('case-patient-atcd').value = c.patientAtcd || '';
+            document.getElementById('case-diagnosis').value = c.diagnosis || '';
+            document.getElementById('case-imaging').value = c.imaging || '';
+            document.getElementById('case-ihc').value = c.ihc || '';
             document.getElementById('case-anapath-text').value = c.anapathText || '';
             tempCaseCroImg = c.croImg || '';
             tempCaseAnapathImg = c.anapathImg || '';
@@ -5366,6 +5513,9 @@ Include numbered sections: 1. Installation, 2. Trocarts / Voie d'abord, 3. Maté
           patientName: document.getElementById('case-patient-name').value.trim(),
           patientAge: document.getElementById('case-patient-age').value.trim(),
           patientAtcd: document.getElementById('case-patient-atcd').value.trim(),
+          diagnosis: document.getElementById('case-diagnosis').value.trim(),
+          imaging: document.getElementById('case-imaging').value.trim(),
+          ihc: document.getElementById('case-ihc').value.trim(),
           anapathText: document.getElementById('case-anapath-text').value.trim(),
           croImg: tempCaseCroImg,
           anapathImg: tempCaseAnapathImg,
@@ -5477,9 +5627,9 @@ Include numbered sections: 1. Installation, 2. Trocarts / Voie d'abord, 3. Maté
       });
 
       document.getElementById('btn-export-csv').addEventListener('click', () => {
-        const headers = ['Date', 'Procedure', 'Specialty', 'Role', 'Zwisch', 'Steps', 'Approach', 'Urgency', 'Duration_Min', 'Senior', 'Technique', 'Notes'];
+        const headers = ['Date', 'Patient', 'Age', 'ATCD', 'Diagnostic', 'Imagerie', 'Intervention', 'Specialite', 'Role', 'Zwisch', 'Temps', 'Voie', 'Urgence', 'Duree_Min', 'Senior', 'Technique', 'Anapath', 'IHC', 'Notes'];
         const rows = state.cases.map(c => [
-          c.date, c.procedure, c.specialty, c.role, c.zwisch || '', (c.steps || []).join('; '), c.approach, c.urgency, c.duration, c.senior, c.technique, c.notes
+          c.date, c.patientName || '', c.patientAge || '', c.patientAtcd || '', c.diagnosis || '', c.imaging || '', c.procedure, c.specialty, c.role, c.zwisch || '', (c.steps || []).join('; '), c.approach, c.urgency, c.duration, c.senior, c.technique, c.anapathText || '', c.ihc || '', c.notes
         ].map(v => `"${String(v || '').replace(/"/g, '""')}"`).join(','));
         const csv = [headers.join(','), ...rows].join('\n');
         const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
@@ -5632,6 +5782,270 @@ Include numbered sections: 1. Installation, 2. Trocarts / Voie d'abord, 3. Maté
 
       ['example-search', 'example-type-filter'].forEach(id => {
         document.getElementById(id).addEventListener('input', () => { renderExamples(); if (window.lucide) lucide.createIcons(); });
+      });
+
+
+      // ==================== AI VISION SCANNER (CRO & ANAPATH PHOTOS -> AUTO PROFILE) ====================
+      let tempScanCroImg = '';
+      let tempScanAnapathImg = '';
+      let lastScannedCaseId = '';
+
+      async function extractCaseFromPhotos(croDataUrl, anapathDataUrl) {
+        const apiKey = getApiKey();
+        if (!apiKey) return { error: 'NO_KEY' };
+
+        const parts = [
+          {
+            text: `Tu es un chirurgien viscéral assistant un résident. Analyse cette/ces photo(s) de Rapport de Bloc (CRO) et/ou de résultat d'Anapath.
+Extrais les informations et réponds UNIQUEMENT avec un objet JSON valide (sans markdown, sans backticks) ayant exactement ces clés :
+{
+  "patientName": "Initiales ou nom si visible sinon chaîne vide",
+  "patientAge": "Âge en chiffres uniquement ex: 54 sinon chaîne vide",
+  "patientAtcd": "Antécédents médicaux/chirurgicaux résumés ou chaîne vide",
+  "diagnosis": "Diagnostic clinique / pré-op / post-op (ex: ADK côlon droit cT3N1, KC sein droit) ou chaîne vide",
+  "imaging": "Conclusions des imageries (Écho, TDM, IRM, endoscopie) si mentionnées sinon chaîne vide",
+  "ihc": "Résultats immunohistochimie (RE, RP, HER2, Ki67, MSS, CD117...) si présents sinon chaîne vide",
+  "procedure": "Nom précis de l'intervention en français (ex: Cholécystectomie, Appendicectomie, KC du Sein, Thyroïdectomie, Cure d'Éventration, Hémicolectomie Droite, ADK du Bas Rectum, Gastrectomie, RDC, Fistule Anale)",
+  "date": "YYYY-MM-DD (ou date du jour si absente)",
+  "specialty": "Choisir parmi: Breast / Sénologie, Endocrine, Colorectal, Upper GI / Gastric, Hepatobiliary, Abdominal Wall / Hernia, Proctology, Visceral / Digestive, Gyneco-Visceral, Emergency / Trauma",
+  "approach": "Choisir parmi: Laparoscopic, Open, Converted, Endoscopic, Robotic",
+  "urgency": "Choisir parmi: Elective, Emergency",
+  "duration": 60,
+  "senior": "Nom du chirurgien senior / opérateur principal si visible",
+  "technique": "Résumé concis de la technique opératoire",
+  "notes": "Constatations per-opératoires principales",
+  "steps": ["Liste choisie parmi: Installation & Champage, Incision / Open-Coelio & Trocarts, Exploration de la cavité, Exposition & Adhésiolyse, Dissection anatomique, Vue Critique de Sécurité (CVS), Contrôle vasculaire / canalaire, Repérage nerfs / uretère / parathyroïdes, Curage ganglionnaire, Résection / Exérèse, Anastomose digestive, Pose de prothèse (Hernie / Éventration), Confection / Fermeture de stomie, Lavage & Hémostase, Drainage (Redon / Lame), Fermeture aponévrotique & cutanée"],
+  "anapathText": "Résumé du résultat d'anapath / pTNM / marges si présent, sinon chaîne vide",
+  "fullCroTranscript": "Transcription propre et structurée du Rapport de Bloc si photo CRO fournie, sinon chaîne vide"
+}`
+          }
+        ];
+
+        function addImgPart(dataUrl) {
+          if (!dataUrl || !dataUrl.includes(',')) return;
+          const b64 = dataUrl.split(',')[1];
+          parts.push({ inline_data: { mime_type: 'image/jpeg', data: b64 } });
+        }
+        addImgPart(croDataUrl);
+        addImgPart(anapathDataUrl);
+
+        const preferred = getApiModel();
+        const models = [...new Set([preferred, 'gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-1.5-flash'])];
+
+        for (const model of models) {
+          try {
+            const resp = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                contents: [{ parts }],
+                generationConfig: { temperature: 0.15, responseMimeType: 'application/json' }
+              })
+            });
+            if (!resp.ok) continue;
+            const data = await resp.json();
+            const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
+            const cleaned = rawText.replace(/^```json\s*/i, '').replace(/```$/i, '').trim();
+            const parsed = JSON.parse(cleaned);
+            if (parsed && parsed.procedure) return { ok: true, data: parsed, model };
+          } catch (err) {}
+        }
+        return { error: 'API_FAILED' };
+      }
+
+      function openScanCroModal() {
+        tempScanCroImg = '';
+        tempScanAnapathImg = '';
+        lastScannedCaseId = '';
+        document.getElementById('scan-cro-input').value = '';
+        document.getElementById('scan-anapath-input').value = '';
+        document.getElementById('scan-cro-preview').classList.add('hidden');
+        document.getElementById('scan-anapath-preview').classList.add('hidden');
+        document.getElementById('scan-result-box').classList.add('hidden');
+        document.getElementById('scan-api-warning').classList.toggle('hidden', !!getApiKey());
+        openModal('modal-scan-cro');
+      }
+
+      document.getElementById('btn-scan-cro-top').addEventListener('click', openScanCroModal);
+      document.getElementById('btn-scan-cro-log').addEventListener('click', openScanCroModal);
+      document.getElementById('btn-scan-open-api').addEventListener('click', () => {
+        closeModal('modal-scan-cro');
+        document.getElementById('input-gemini-key').value = getApiKey();
+        document.getElementById('input-gemini-model').value = getApiModel();
+        openModal('modal-api-key');
+      });
+
+      document.getElementById('scan-cro-input').addEventListener('change', (e) => {
+        compressImageFile(e.target.files[0], 1100, (dataUrl) => {
+          tempScanCroImg = dataUrl;
+          document.getElementById('scan-cro-thumb').src = dataUrl;
+          document.getElementById('scan-cro-preview').classList.remove('hidden');
+        });
+      });
+      document.getElementById('btn-clear-scan-cro').addEventListener('click', () => {
+        tempScanCroImg = '';
+        document.getElementById('scan-cro-input').value = '';
+        document.getElementById('scan-cro-preview').classList.add('hidden');
+      });
+
+      document.getElementById('scan-anapath-input').addEventListener('change', (e) => {
+        compressImageFile(e.target.files[0], 1100, (dataUrl) => {
+          tempScanAnapathImg = dataUrl;
+          document.getElementById('scan-anapath-thumb').src = dataUrl;
+          document.getElementById('scan-anapath-preview').classList.remove('hidden');
+        });
+      });
+      document.getElementById('btn-clear-scan-anapath').addEventListener('click', () => {
+        tempScanAnapathImg = '';
+        document.getElementById('scan-anapath-input').value = '';
+        document.getElementById('scan-anapath-preview').classList.add('hidden');
+      });
+
+      document.getElementById('btn-run-scan-ai').addEventListener('click', async () => {
+        if (!tempScanCroImg && !tempScanAnapathImg) {
+          showToast('Ajoutez au moins une photo de CRO ou d’Anapath');
+          return;
+        }
+        const btn = document.getElementById('btn-run-scan-ai');
+        const lbl = document.getElementById('btn-run-scan-ai-label');
+        btn.disabled = true;
+        lbl.textContent = 'Lecture IA des photos en cours...';
+
+        const res = await extractCaseFromPhotos(tempScanCroImg, tempScanAnapathImg);
+        btn.disabled = false;
+        lbl.textContent = 'Analyser les Photos & Créer le Profil Automatiquement';
+
+        if (res.error === 'NO_KEY') {
+          document.getElementById('scan-api-warning').classList.remove('hidden');
+          showToast('Configurez votre clé API Gemini pour le scan photo');
+          return;
+        }
+        if (!res.ok) {
+          showToast('Impossible de lire la photo — vérifiez la connexion ou la clé API');
+          return;
+        }
+
+        const d = res.data;
+        const matchedAnat = findMatchingAnatomy(d.procedure);
+        const newId = 'c_' + Date.now();
+        const role = document.getElementById('scan-role').value;
+        const zwisch = document.getElementById('scan-zwisch').value;
+        const entry = {
+          id: newId,
+          procedure: d.procedure || 'Intervention chirurgicale',
+          date: /^\d{4}-\d{2}-\d{2}$/.test(d.date || '') ? d.date : new Date().toISOString().slice(0, 10),
+          specialty: d.specialty || (matchedAnat ? matchedAnat.specialty : 'Visceral / Digestive'),
+          role,
+          zwisch,
+          steps: Array.isArray(d.steps) ? d.steps : [],
+          approach: ['Laparoscopic', 'Open', 'Converted', 'Endoscopic', 'Robotic'].includes(d.approach) ? d.approach : 'Open',
+          urgency: d.urgency === 'Emergency' ? 'Emergency' : 'Elective',
+          duration: Number(d.duration) || 60,
+          senior: d.senior || '',
+          anatomyId: matchedAnat ? matchedAnat.id : '',
+          patientName: d.patientName || '',
+          patientAge: String(d.patientAge || ''),
+          patientAtcd: d.patientAtcd || '',
+          diagnosis: d.diagnosis || '',
+          imaging: d.imaging || '',
+          anapathText: d.anapathText || '',
+          ihc: d.ihc || '',
+          croImg: tempScanCroImg,
+          anapathImg: tempScanAnapathImg,
+          technique: d.technique || '',
+          notes: d.notes || ''
+        };
+
+        state.cases.unshift(entry);
+        const syncedSkill = autoSyncSkillFromCase(entry);
+
+        if (document.getElementById('scan-save-cro-lib').checked && d.fullCroTranscript) {
+          state.cros.unshift({
+            id: 'cro_' + Date.now(),
+            surgeryType: entry.procedure,
+            docType: 'CRO',
+            lang: 'fr',
+            date: entry.date,
+            approach: entry.approach,
+            title: `${entry.procedure} (${entry.date}) — Scanné par IA`,
+            content: d.fullCroTranscript
+          });
+        }
+
+        saveState();
+        renderAll();
+        lastScannedCaseId = newId;
+
+        document.getElementById('scan-result-details').innerHTML = `
+          <div><strong>Intervention :</strong> ${escapeHtml(entry.procedure)} (${escapeHtml(entry.specialty)})</div>
+          ${(entry.patientName || entry.patientAge) ? `<div><strong>Patient :</strong> ${escapeHtml(entry.patientName || '—')} ${entry.patientAge ? '(' + escapeHtml(entry.patientAge) + ' ans)' : ''} ${entry.patientAtcd ? '· ATCD : ' + escapeHtml(entry.patientAtcd) : ''}</div>` : ''}
+          ${entry.diagnosis ? `<div><strong>Diagnostic :</strong> ${escapeHtml(entry.diagnosis)}</div>` : ''}
+          ${entry.imaging ? `<div><strong>Imagerie :</strong> ${escapeHtml(entry.imaging)}</div>` : ''}
+          ${entry.anapathText ? `<div><strong>Anapath :</strong> ${escapeHtml(entry.anapathText)}</div>` : ''}
+          ${entry.ihc ? `<div><strong>IHC :</strong> ${escapeHtml(entry.ihc)}</div>` : ''}
+          ${syncedSkill ? `<div class="text-emerald-700 dark:text-emerald-300 font-semibold">Progression mise à jour : ${escapeHtml(syncedSkill.name)} → ${syncedSkill.progress}% (${escapeHtml(syncedSkill.level)})</div>` : ''}
+        `;
+        document.getElementById('scan-result-box').classList.remove('hidden');
+        if (window.lucide) lucide.createIcons();
+        showToast(`Profil "${entry.procedure}" créé & compétence synchronisée !`);
+      });
+
+      document.getElementById('btn-scan-another').addEventListener('click', openScanCroModal);
+      document.getElementById('btn-scan-edit-created').addEventListener('click', () => {
+        if (!lastScannedCaseId) return;
+        closeModal('modal-scan-cro');
+        setTab('logbook');
+        const btn = document.querySelector(`[data-edit-case="${lastScannedCaseId}"]`);
+        if (btn) btn.click();
+      });
+
+      // Autofill inside normal "+ Nouveau Cas" modal from uploaded CRO/Anapath photos
+      document.getElementById('btn-autofill-case-from-img').addEventListener('click', async () => {
+        if (!tempCaseCroImg && !tempCaseAnapathImg) {
+          showToast('Ajoutez d’abord une photo CRO ou Anapath ci-dessous');
+          return;
+        }
+        const btn = document.getElementById('btn-autofill-case-from-img');
+        btn.disabled = true;
+        btn.textContent = 'Analyse IA...';
+        const res = await extractCaseFromPhotos(tempCaseCroImg, tempCaseAnapathImg);
+        btn.disabled = false;
+        btn.innerHTML = '<i data-lucide="sparkles" class="w-3.5 h-3.5"></i>Remplir par IA depuis les photos';
+        if (window.lucide) lucide.createIcons();
+
+        if (res.error === 'NO_KEY') { showToast('Ajoutez votre clé API Gemini dans CRO & IA'); return; }
+        if (!res.ok) { showToast('Échec lecture photo IA — vérifiez connexion/clé'); return; }
+
+        const d = res.data;
+        if (d.patientName) document.getElementById('case-patient-name').value = d.patientName;
+        if (d.patientAge) document.getElementById('case-patient-age').value = d.patientAge;
+        if (d.patientAtcd) document.getElementById('case-patient-atcd').value = d.patientAtcd;
+        if (d.diagnosis) document.getElementById('case-diagnosis').value = d.diagnosis;
+        if (d.imaging) document.getElementById('case-imaging').value = d.imaging;
+        if (d.ihc) document.getElementById('case-ihc').value = d.ihc;
+        if (d.procedure) {
+          document.getElementById('case-procedure').value = d.procedure;
+          const m = findMatchingAnatomy(d.procedure);
+          if (m) document.getElementById('case-anatomy').value = m.id;
+        }
+        if (/^\d{4}-\d{2}-\d{2}$/.test(d.date || '')) document.getElementById('case-date').value = d.date;
+        if (d.specialty) {
+          const sel = document.getElementById('case-specialty');
+          if ([...sel.options].some(o => o.value === d.specialty)) sel.value = d.specialty;
+        }
+        if (d.approach) document.getElementById('case-approach').value = d.approach;
+        if (d.urgency) document.getElementById('case-urgency').value = d.urgency;
+        if (d.duration) document.getElementById('case-duration').value = d.duration;
+        if (d.senior) document.getElementById('case-senior').value = d.senior;
+        if (d.technique) document.getElementById('case-technique').value = d.technique;
+        if (d.notes) document.getElementById('case-notes').value = d.notes;
+        if (d.anapathText) document.getElementById('case-anapath-text').value = d.anapathText;
+        if (Array.isArray(d.steps)) {
+          document.querySelectorAll('.case-step-cb').forEach(cb => {
+            cb.checked = d.steps.includes(cb.value);
+          });
+        }
+        showToast('Formulaire pré-rempli automatiquement par IA !');
       });
 
       // Init
