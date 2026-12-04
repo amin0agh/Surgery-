@@ -385,12 +385,20 @@
           <h2 class="text-xl font-bold text-slate-900 dark:text-white" data-i18n="cro_title">AI Rapport de Bloc (CRO) &amp; Fiche Opératoire Studio</h2>
           <p class="text-sm text-slate-500 dark:text-slate-400" data-i18n="cro_sub">Enter the surgery name and brief intraoperative notes to generate a complete CRO or Fiche Opératoire, then store it by surgery type.</p>
         </div>
-        <button id="btn-api-settings" type="button" class="px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-semibold flex items-center gap-2 shrink-0 transition">
-          <i data-lucide="key-round" class="w-4 h-4 text-amber-500"></i>
-          <span id="api-key-status-label">Set Gemini API Key</span>
-        </button>
+        <div class="flex items-center gap-2 flex-wrap shrink-0">
+          <div class="inline-flex rounded-xl bg-slate-200/70 dark:bg-slate-800 p-1">
+            <button type="button" data-cro-sub="studio" class="cro-sub-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition">Studio IA &amp; Mes CRO</button>
+            <button type="button" data-cro-sub="examples" class="cro-sub-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition">Exemples CRO &amp; Anapath</button>
+          </div>
+          <button id="btn-api-settings" type="button" class="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-semibold flex items-center gap-1.5 transition">
+            <i data-lucide="key-round" class="w-4 h-4 text-amber-500"></i>
+            <span id="api-key-status-label">Set Gemini API Key</span>
+          </button>
+        </div>
       </div>
 
+      <!-- Sub-view A: AI Studio & Personal CRO Library -->
+      <div id="cro-sub-studio" class="space-y-6">
       <!-- Generator Grid -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
         <!-- Left: Input Form -->
@@ -521,6 +529,32 @@
           </div>
         </div>
         <div id="cro-library-container" class="space-y-4"></div>
+      </div>
+      </div><!-- /cro-sub-studio -->
+
+      <!-- Sub-view B: Modèles / Exemples CRO & Anapath par Intervention -->
+      <div id="cro-sub-examples" class="hidden space-y-5">
+        <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h3 class="text-base font-bold text-slate-900 dark:text-white">Bibliothèque d’Exemples : Rapports de Bloc (CRO) &amp; Anapath</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Stockez des exemples types (texte ou photo) de CRO et d’anapath pour chaque chirurgie afin de rédiger rapidement vos futures interventions similaires.</p>
+          </div>
+          <button id="btn-new-example" type="button" class="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold shadow-sm flex items-center gap-1.5 shrink-0 transition">
+            <i data-lucide="plus" class="w-4 h-4"></i>Ajouter un Exemple
+          </button>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-3">
+          <div class="flex-1 relative">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"></i>
+            <input id="example-search" type="text" placeholder="Rechercher une intervention, mot-clé CRO ou anapath..." class="w-full pl-9 pr-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          </div>
+          <select id="example-type-filter" class="px-3 py-2 text-xs sm:text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900">
+            <option value="all">Toutes les interventions</option>
+          </select>
+        </div>
+
+        <div id="examples-list" class="space-y-4"></div>
       </div>
     </section>
 
@@ -987,6 +1021,28 @@
       <form id="form-case" class="p-6 overflow-y-auto space-y-4">
         <input type="hidden" id="case-id" />
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <!-- Patient Info (Local Only) -->
+          <div class="sm:col-span-2 rounded-xl border border-blue-200/80 dark:border-blue-900/60 bg-blue-50/40 dark:bg-blue-950/20 p-3.5 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-blue-700 dark:text-blue-300">Informations Patient (Stockage Local)</span>
+              <span class="text-[10px] text-slate-400">Optionnel</span>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-6 gap-2.5">
+              <div class="sm:col-span-3">
+                <label class="block text-[11px] font-semibold text-slate-600 dark:text-slate-300 mb-1">Nom / Initiales</label>
+                <input id="case-patient-name" type="text" placeholder="ex: B. Mohamed ou M.A." class="w-full px-3 py-1.5 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800" />
+              </div>
+              <div class="sm:col-span-1">
+                <label class="block text-[11px] font-semibold text-slate-600 dark:text-slate-300 mb-1">Âge</label>
+                <input id="case-patient-age" type="number" min="0" max="120" placeholder="54" class="w-full px-3 py-1.5 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800" />
+              </div>
+              <div class="sm:col-span-2">
+                <label class="block text-[11px] font-semibold text-slate-600 dark:text-slate-300 mb-1">ATCD (Antécédents)</label>
+                <input id="case-patient-atcd" type="text" placeholder="HTA, DT2, opéré..." class="w-full px-3 py-1.5 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800" />
+              </div>
+            </div>
+          </div>
+
           <div class="sm:col-span-2">
             <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Procedure Name *</label>
             <input id="case-procedure" type="text" list="procedure-suggestions" required placeholder="e.g., Laparoscopic Cholecystectomy" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 focus:outline-none focus:ring-2 focus:ring-blue-500" />
@@ -1103,7 +1159,34 @@
           </div>
           <div class="sm:col-span-2">
             <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Intraoperative Notes &amp; Reflections</label>
-            <textarea id="case-notes" rows="3" placeholder="Difficulties encountered, anatomical variants, feedback from senior..." class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800"></textarea>
+            <textarea id="case-notes" rows="2" placeholder="Difficulties encountered, anatomical variants, feedback from senior..." class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800"></textarea>
+          </div>
+
+          <!-- CRO & Anapath Images + Anapath Result -->
+          <div class="sm:col-span-2 rounded-xl border border-teal-200/80 dark:border-teal-900/60 bg-teal-50/40 dark:bg-teal-950/20 p-3.5 space-y-3">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-teal-700 dark:text-teal-300 block">Pièces Jointes : Photo Rapport de Bloc (CRO) &amp; Anapath</span>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div class="space-y-1.5">
+                <label class="block text-[11px] font-semibold text-slate-600 dark:text-slate-300">Photo Rapport de Bloc (CRO)</label>
+                <input id="case-cro-img-input" type="file" accept="image/*" class="w-full text-xs text-slate-500 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-blue-600 file:text-white hover:file:bg-blue-700" />
+                <div id="case-cro-img-preview" class="hidden relative mt-1.5">
+                  <img id="case-cro-img-thumb" src="" alt="CRO Preview" class="w-full h-28 object-cover rounded-lg border border-slate-200 dark:border-slate-700" />
+                  <button type="button" id="btn-clear-case-cro-img" class="absolute top-1 right-1 px-2 py-0.5 rounded-md bg-rose-600 text-white text-[10px] font-bold">✕</button>
+                </div>
+              </div>
+              <div class="space-y-1.5">
+                <label class="block text-[11px] font-semibold text-slate-600 dark:text-slate-300">Photo Résultat Anapath</label>
+                <input id="case-anapath-img-input" type="file" accept="image/*" class="w-full text-xs text-slate-500 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-teal-600 file:text-white hover:file:bg-teal-700" />
+                <div id="case-anapath-img-preview" class="hidden relative mt-1.5">
+                  <img id="case-anapath-img-thumb" src="" alt="Anapath Preview" class="w-full h-28 object-cover rounded-lg border border-slate-200 dark:border-slate-700" />
+                  <button type="button" id="btn-clear-case-anapath-img" class="absolute top-1 right-1 px-2 py-0.5 rounded-md bg-rose-600 text-white text-[10px] font-bold">✕</button>
+                </div>
+              </div>
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-slate-600 dark:text-slate-300 mb-1">Résumé Anapath (Texte / pTNM)</label>
+              <input id="case-anapath-text" type="text" placeholder="ex: ADK lieberkühnien bien différencié pT3N1aM0, marges R0..." class="w-full px-3 py-1.5 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800" />
+            </div>
           </div>
         </div>
         <div class="pt-3 border-t border-slate-200 dark:border-slate-800 flex justify-end gap-2">
@@ -1471,6 +1554,77 @@
           <button id="btn-reset-demo" type="button" class="flex-1 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800">Restore Demo Data</button>
           <button id="btn-clear-all" type="button" class="flex-1 px-3 py-2 rounded-xl bg-rose-50 dark:bg-rose-950/60 text-xs font-semibold text-rose-600 dark:text-rose-400 hover:bg-rose-100 dark:hover:bg-rose-900/60">Clear All (Start Fresh)</button>
         </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Modal 10: Add / Edit CRO & Anapath Example -->
+  <div id="modal-example" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop overflow-y-auto">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-2xl w-full max-w-2xl my-auto max-h-[92vh] flex flex-col">
+      <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+        <h3 id="modal-example-title" class="text-base font-bold text-slate-900 dark:text-white">Ajouter un Exemple CRO &amp; Anapath</h3>
+        <button type="button" data-close-modal="modal-example" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <form id="form-example" class="p-6 overflow-y-auto space-y-4">
+        <input type="hidden" id="ex-id" />
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Type d’Intervention *</label>
+            <input id="ex-surgery" type="text" list="procedure-suggestions" required placeholder="ex: Cholécystectomie, KC du Sein..." class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Titre du Modèle *</label>
+            <input id="ex-title" type="text" required placeholder="ex: Patey + Curage axillaire type" class="w-full px-3 py-2 text-sm rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Exemple de Rapport de Bloc (CRO)</label>
+          <textarea id="ex-cro-text" rows="5" placeholder="Collez ou rédigez un exemple type de compte rendu opératoire..." class="w-full px-3 py-2 text-xs font-mono rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800"></textarea>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Exemple de Résultat d’Anapath</label>
+          <textarea id="ex-anapath-text" rows="3" placeholder="Collez un exemple de compte rendu anatomopathologique (macroscopie, microscopie, pTNM, marges, IHC)..." class="w-full px-3 py-2 text-xs font-mono rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800"></textarea>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-600 dark:text-slate-300 mb-1">Photo CRO Exemple (Optionnel)</label>
+            <input id="ex-cro-img-input" type="file" accept="image/*" class="w-full text-xs text-slate-500 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-blue-600 file:text-white" />
+            <div id="ex-cro-img-preview" class="hidden relative mt-1.5">
+              <img id="ex-cro-img-thumb" src="" alt="Ex CRO" class="w-full h-24 object-cover rounded-lg border" />
+              <button type="button" id="btn-clear-ex-cro-img" class="absolute top-1 right-1 px-2 py-0.5 rounded bg-rose-600 text-white text-[10px] font-bold">✕</button>
+            </div>
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-600 dark:text-slate-300 mb-1">Photo Anapath Exemple (Optionnel)</label>
+            <input id="ex-anapath-img-input" type="file" accept="image/*" class="w-full text-xs text-slate-500 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-teal-600 file:text-white" />
+            <div id="ex-anapath-img-preview" class="hidden relative mt-1.5">
+              <img id="ex-anapath-img-thumb" src="" alt="Ex Anapath" class="w-full h-24 object-cover rounded-lg border" />
+              <button type="button" id="btn-clear-ex-anapath-img" class="absolute top-1 right-1 px-2 py-0.5 rounded bg-rose-600 text-white text-[10px] font-bold">✕</button>
+            </div>
+          </div>
+        </div>
+        <div class="pt-3 border-t border-slate-200 dark:border-slate-800 flex justify-end gap-2">
+          <button type="button" data-close-modal="modal-example" class="px-4 py-2 rounded-xl text-sm font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800">Annuler</button>
+          <button type="submit" class="px-5 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold">Enregistrer l’Exemple</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 11: Full-Screen Image Lightbox (CRO / Anapath Photos) -->
+  <div id="modal-lightbox" class="fixed inset-0 z-50 hidden items-center justify-center p-4 modal-backdrop">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-2xl max-w-4xl w-full max-h-[92vh] flex flex-col overflow-hidden">
+      <div class="px-5 py-3 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+        <h3 id="lightbox-title" class="text-sm font-bold text-slate-900 dark:text-white">Aperçu Photo</h3>
+        <button type="button" data-close-modal="modal-lightbox" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="p-4 overflow-auto flex-1 flex items-center justify-center bg-slate-100 dark:bg-slate-950">
+        <img id="lightbox-img" src="" alt="Zoom" class="max-w-full max-h-[78vh] object-contain rounded-lg shadow" />
       </div>
     </div>
   </div>
@@ -2399,6 +2553,94 @@ Pièce adressée en anatomopathologie. Poursuite de l'antibiothérapie selon pro
         { id: 'emc-13-04', module: '13-Voies biliaires', title: 'Traitement de la lithiase de la voie biliaire principale (LVBP)', r1: false, driveUrl: 'https://drive.google.com/file/d/1MuFaRAxfQXehHlCIVhuAWzK6x-YQ6IU3/view?usp=drivesdk', anatomyId: 'anat-chole', status: 'To Read', notes: '' }
       ];
 
+
+      const DEFAULT_EXAMPLES = [
+        {
+          id: 'ex-chole',
+          surgeryType: 'Cholecystectomy',
+          title: 'Cholécystectomie coelioscopique (4 trocarts — Lithiase)',
+          croText: `1. INSTALLATION : Décubitus dorsal, position française, proclive 15° + roulis gauche, AG + IOT.
+2. VOIE D'ABORD : Open-coelioscopie ombilicale (10 mm, 12 mmHg) + 3 trocarts opérateurs (10 mm épigastrique, 5 mm HCD, 5 mm flanc droit).
+3. EXPLORATION : Foie sain, vésicule à paroi souple non inflammatoire, pas d'épanchement.
+4. GESTE : Traction céphalique du fond et latéro-inférieure de l'infundibulum. Dissection du triangle de Calot au-dessus du sillon de Rouvière. Validation de la Vue Critique de Sécurité (Strasberg). Clippage (2 proximaux, 1 distal) et section de l'artère puis du canal cystique. Décollement rétrograde du lit vésiculaire au crochet monopolaire. Extraction en endobag.
+5. FERMETURE : Lavage, contrôle hémostase/biliostase, pas de drainage, fermeture aponévrose ombilicale au Vicryl 0.`,
+          anapathText: `MACROSCOPIE : Vésicule biliaire de 8 × 3 cm, paroi de 3 mm, contenant de multiples calculs cholestéroliques jaunâtres.
+MICROSCOPIE : Cholécystite chronique lithiasique non spécifique avec sinus de Rokitansky-Aschoff. Absence de dysplasie ou de signe histologique de malignité.`,
+          croImg: '',
+          anapathImg: ''
+        },
+        {
+          id: 'ex-append',
+          surgeryType: 'Appendectomy',
+          title: 'Appendicectomie coelioscopique (Appendicite phlegmoneuse)',
+          croText: `1. INSTALLATION : Décubitus dorsal, Trendelenburg 15° + roulis gauche, sondage évacuateur.
+2. VOIE D'ABORD : Open-coelioscopie ombilicale (10 mm) + 2 trocarts 5 mm (sus-pubien et FIG).
+3. EXPLORATION : Lame liquidienne réactionnelle dans le Douglas (prélèvement bactériologique). Appendice latéro-caecal turgescent phlegmoneux sans perforation, base saine, dernière anse iléale normale.
+4. GESTE : Coagulation-section du méso-appendice à la bipolaire jusqu'à la base. Ligature de la base par double Endoloop résorbable, section aux ciseaux froids. Extraction en endobag.
+5. FERMETURE : Lavage-aspiration sérum tiède (FID + Douglas), pas de drainage, fermeture aponévrose ombilicale.`,
+          anapathText: `MACROSCOPIE : Appendice vermiforme de 7,5 × 1,2 cm, séreuse congestive recouverte de fausses membranes fibrino-leucocytaires.
+MICROSCOPIE : Appendicite aiguë phlegmoneuse (infiltrat à PNN atteignant la musculeuse et la séreuse). Base d'exérèse saine. Absence de tumeur neuroendocrine.`,
+          croImg: '',
+          anapathImg: ''
+        },
+        {
+          id: 'ex-breast',
+          surgeryType: 'KC du Sein (Mastectomie / Tumorectomie + Curage)',
+          title: 'Mastectomie radicale modifiée (Patey) + Curage axillaire I–II',
+          croText: `1. INSTALLATION : Décubitus dorsal, membre supérieur homolatéral en abduction à 90°, léger billot sous-scapulaire.
+2. INCISION : Incision elliptique de Stewart emportant la PAM et la cicatrice de biopsie.
+3. GESTE MAMMAIRE : Dissection des lambeaux cutanés (~5 mm) dans le fascia superficialis jusqu'aux limites anatomiques. Exérèse complète de la glande mammaire emportant l'aponévrose du grand pectoral.
+4. CURAGE AXILLAIRE : Ouverture du fascia clavi-pectoral, repérage du bord inférieur de la veine axillaire. Curage cellulo-ganglionnaire niveaux I–II de Berg avec préservation du nerf thoracique long (Charles Bell) et du pédicule thoraco-dorsal.
+5. ORIENTATION & FERMETURE : Pièce orientée (fil court supérieur, fil long externe), hémostase rigoureuse, 2 drains de Redon (pectoral + axillaire), fermeture plan par plan.`,
+          anapathText: `TYPE HISTOLOGIQUE : Carcinome mammaire invasif de type non spécifique (NST), grade SBR II (3+2+2), taille tumorale 28 mm, berges d'exérèse saines (>10 mm).
+CURAGE AXILLAIRE : 2 ganglions métastatiques sans rupture capsulaire sur 14 prélevés (2N+/14).
+STADIFICATION & IHC : pT2 pN1a · RE 90 % (+), RP 70 % (+), HER2 score 0 (négatif), Ki67 18 % (Luminal A/B).`,
+          croImg: '',
+          anapathImg: ''
+        },
+        {
+          id: 'ex-thyroid',
+          surgeryType: 'Thyroïdectomie / Totalisation',
+          title: 'Thyroïdectomie totale (Goitre / Carcinome papillaire)',
+          croText: `1. INSTALLATION : Décubitus dorsal, cou en hyperextension modérée sur billot, proclive 15°.
+2. VOIE D'ABORD : Cervicotomie horizontale de Kocher, décollement sous-platysmal, ouverture médiane de la ligne blanche cervicale.
+3. GESTE : Ligature-section des veines thyroïdiennes moyennes, contrôle sélectif des pédicules supérieurs au ras de la capsule. Repérage visuel bilatéral des nerfs laryngés récurrents (NLR) jusqu'au ligament de Berry et préservation des 4 parathyroïdes vascularisées. Exérèse extracapsulaire complète des deux lobes et de l'isthme.
+4. FERMETURE : Hémostase vérifiée par manœuvre de Valsalva, rapprochement des muscles sous-hyoïdiens au Vicryl 3-0, surjet intradermique au Monocryl 4-0.`,
+          anapathText: `MACROSCOPIE : Pièce de thyroïdectomie totale (lobe droit 45 g, lobe gauche 30 g), nodule polaire inférieur droit blanchâtre de 18 mm.
+MICROSCOPIE : Carcinome papillaire de la thyroïde, variante classique, sans effraction capsulaire ni embole vasculaire. Marges d'exérèse R0. Classification pT1b Nx.`,
+          croImg: '',
+          anapathImg: ''
+        },
+        {
+          id: 'ex-colon',
+          surgeryType: 'Hémicolectomie Droite (ADK Côlon Droit)',
+          title: 'Hémicolectomie droite carcinologique + Anastomose iléo-transverse',
+          croText: `1. VOIE D'ABORD : Laparotomie médiane xipho-sous-ombilicale, exploration complète (foie et péritoine indemnes).
+2. TEMPS VASCULAIRE : Exposition du pédicule iléo-colique, ligature-section à son origine au bord droit de la VMS. Ligature de la branche droite de l'artère colique moyenne après repérage du duodénum (D2–D3).
+3. MOBILISATION : Décollement dans le plan avasculaire du fascia de Toldt droit avec protection de l'uretère droit et du bloc duodéno-pancréatique.
+4. RÉSECTION & ANASTOMOSE : Section iléale à 15 cm de la valvule et colique transverse. Anastomose iléo-transverse latéro-latérale mécanique (GIA 80) ou manuelle au PDS 3-0. Fermeture de la brèche mésentérique.
+5. FERMETURE : Lavage tiède, hémostase, fermeture aponévrotique au PDS 0 (small-bites 4:1).`,
+          anapathText: `MACROSCOPIE : Pièce d'hémicolectomie droite avec tumeur ulcéro-bourgeonnante du caecum de 4,5 cm.
+MICROSCOPIE : Adénocarcinome lieberkühnien moyennement différencié infiltrant la sous-séreuse sans atteinte péritonéale. Marges proximale, distale et radiaire saines (R0). 1 ganglion métastatique / 18 prélevés.
+STADIFICATION : pT3 pN1a M0 · MSS (stabilité des microsatellites).`,
+          croImg: '',
+          anapathImg: ''
+        },
+        {
+          id: 'ex-eventration',
+          surgeryType: "Cure d'Éventration",
+          title: "Cure d'éventration médiane par prothèse rétromusculaire (Rives-Stoppa)",
+          croText: `1. VOIE D'ABORD : Excision de l'ancienne cicatrice médiane, ouverture prudente du sac herniaire et viscérolyse complète sans plaie digestive. Mesure du collet : 8 × 6 cm.
+2. DISSECTION RIVES-STOPPA : Incision du feuillet postérieur de la gaine des droits à 5 mm de la ligne blanche. Décollement bilatéral de l'espace rétromusculaire en préservant les pédicules vasculo-nerveux latéraux.
+3. PROTHÈSE : Fermeture sans tension du plan postérieur au PDS 2-0. Mise en place d'une prothèse polypropylène macroporeuse (20 × 15 cm, débord ≥5 cm) fixée par quelques points cardinaux résorbables.
+4. FERMETURE : Fermeture de la ligne blanche antérieure au PDS 1 (small-bites), 2 drains de Redon aspiratifs, plan sous-cutané et peau.`,
+          anapathText: `MACROSCOPIE : Sac d'éventration fibro-adipeux et cicatrice cutanée réséquée (si adressé en anapath).
+MICROSCOPIE : Remaniements fibro-inflammatoires cicatriciels bénins sans atypie cellulaire.`,
+          croImg: '',
+          anapathImg: ''
+        }
+      ];
+
       function getDemoState() {
         return {
           theme: 'light',
@@ -2600,6 +2842,7 @@ Pièce adressée en anatomopathologie. Poursuite de l'antibiothérapie selon pro
           ],
           anatomy: JSON.parse(JSON.stringify(DEFAULT_ANATOMY)),
           cros: JSON.parse(JSON.stringify(DEFAULT_CROS)),
+          examples: JSON.parse(JSON.stringify(DEFAULT_EXAMPLES)),
           emcTopics: JSON.parse(JSON.stringify(DEFAULT_EMC_TOPICS)),
           labSessions: [
             { id: 'l1', date: '2026-11-05', drill: 'Intracorporeal Knot Tying', reps: 5, totalSeconds: 790, secPerRep: 158, quality: 3, note: 'First timed set, slight left-hand tremor' },
@@ -2642,6 +2885,9 @@ Pièce adressée en anatomopathologie. Poursuite de l'antibiothérapie selon pro
               }
               if (!Array.isArray(parsed.cros)) parsed.cros = JSON.parse(JSON.stringify(DEFAULT_CROS));
               if (!Array.isArray(parsed.labSessions)) parsed.labSessions = getDemoState().labSessions;
+              if (!Array.isArray(parsed.examples) || parsed.examples.length === 0) {
+                parsed.examples = JSON.parse(JSON.stringify(DEFAULT_EXAMPLES));
+              }
               if (!Array.isArray(parsed.emcTopics) || parsed.emcTopics.length === 0) {
                 parsed.emcTopics = JSON.parse(JSON.stringify(DEFAULT_EMC_TOPICS));
               } else {
@@ -2663,6 +2909,11 @@ Pièce adressée en anatomopathologie. Poursuite de l'antibiothérapie selon pro
       let skillsSubTab = 'matrix';
       let objSubTab = 'emc';
       let anatSubTab = 'atlas';
+      let croSubTab = 'studio';
+      let tempCaseCroImg = '';
+      let tempCaseAnapathImg = '';
+      let tempExCroImg = '';
+      let tempExAnapathImg = '';
       let toolsQuizMode = false;
       let aiMode = 'cro';
       let skillFilter = 'all';
@@ -2721,6 +2972,106 @@ Pièce adressée en anatomopathologie. Poursuite de l'antibiothérapie selon pro
         ta.select();
         try { document.execCommand('copy'); showToast('Copied to clipboard'); } catch (e) {}
         document.body.removeChild(ta);
+      }
+
+      function compressImageFile(file, maxW, callback) {
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            const scale = img.width > maxW ? (maxW / img.width) : 1;
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            callback(canvas.toDataURL('image/jpeg', 0.78));
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      }
+
+      function openLightbox(title, imgSrc) {
+        if (!imgSrc) return;
+        document.getElementById('lightbox-title').textContent = title || 'Aperçu Photo';
+        document.getElementById('lightbox-img').src = imgSrc;
+        openModal('modal-lightbox');
+      }
+
+      function setCroSubTab(sub) {
+        croSubTab = sub;
+        document.getElementById('cro-sub-studio').classList.toggle('hidden', sub !== 'studio');
+        document.getElementById('cro-sub-examples').classList.toggle('hidden', sub !== 'examples');
+        document.querySelectorAll('.cro-sub-btn').forEach(btn => {
+          const active = btn.getAttribute('data-cro-sub') === sub;
+          btn.className = 'cro-sub-btn px-3 py-1.5 rounded-lg text-xs font-semibold transition ' +
+            (active ? 'bg-white dark:bg-slate-700 text-blue-600 dark:text-blue-400 shadow-sm' : 'text-slate-600 dark:text-slate-300');
+        });
+        if (sub === 'examples') renderExamples();
+        if (window.lucide) lucide.createIcons();
+      }
+
+      function renderExamples() {
+        const list = document.getElementById('examples-list');
+        if (!list) return;
+        const typeSel = document.getElementById('example-type-filter');
+        const prevType = typeSel.value;
+        const allEx = state.examples || [];
+        const types = [...new Set(allEx.map(x => x.surgeryType).filter(Boolean))].sort();
+        typeSel.innerHTML = `<option value="all">Toutes les interventions (${allEx.length})</option>` +
+          types.map(t => `<option value="${escapeHtml(t)}">${escapeHtml(t)}</option>`).join('');
+        if (types.includes(prevType)) typeSel.value = prevType;
+
+        const q = (document.getElementById('example-search').value || '').trim().toLowerCase();
+        const fType = typeSel.value;
+        const filtered = allEx.filter(x => {
+          if (fType !== 'all' && x.surgeryType !== fType) return false;
+          if (q && !(x.surgeryType + ' ' + x.title + ' ' + x.croText + ' ' + x.anapathText).toLowerCase().includes(q)) return false;
+          return true;
+        });
+
+        if (filtered.length === 0) {
+          list.innerHTML = `<div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-10 text-center text-sm text-slate-400">Aucun exemple ne correspond à ce filtre.</div>`;
+          return;
+        }
+
+        list.innerHTML = filtered.map(ex => `
+          <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-sm space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-blue-50 dark:bg-blue-950/60 text-blue-700 dark:text-blue-300">${escapeHtml(ex.surgeryType)}</span>
+                <h4 class="text-base font-bold text-slate-900 dark:text-white mt-1">${escapeHtml(ex.title)}</h4>
+              </div>
+              <div class="flex items-center gap-1.5 flex-wrap shrink-0">
+                <button type="button" data-use-example="${escapeHtml(ex.id)}" class="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold flex items-center gap-1"><i data-lucide="sparkles" class="w-3.5 h-3.5"></i>Utiliser dans Studio</button>
+                <button type="button" data-edit-example="${escapeHtml(ex.id)}" class="p-1.5 rounded-lg text-slate-400 hover:text-blue-600 hover:bg-blue-50 dark:hover:bg-blue-950/50" title="Modifier"><i data-lucide="pencil" class="w-4 h-4"></i></button>
+                <button type="button" data-delete-example="${escapeHtml(ex.id)}" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/50" title="Supprimer"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+              <div class="rounded-xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/50 p-3.5 space-y-2">
+                <div class="flex items-center justify-between">
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Exemple Rapport de Bloc (CRO)</span>
+                  ${ex.croText ? `<button type="button" data-copy-ex-cro="${escapeHtml(ex.id)}" class="text-[11px] font-semibold text-blue-600 dark:text-blue-400 hover:underline">Copier CRO</button>` : ''}
+                </div>
+                ${ex.croText ? `<pre class="text-xs font-mono whitespace-pre-wrap text-slate-700 dark:text-slate-300 max-h-48 overflow-y-auto leading-relaxed">${escapeHtml(ex.croText)}</pre>` : '<p class="text-xs text-slate-400 italic">Aucun texte CRO</p>'}
+                ${ex.croImg ? `<img src="${ex.croImg}" data-zoom-img="CRO — ${escapeHtml(ex.title)}" alt="Photo CRO" class="w-full h-32 object-cover rounded-lg border border-slate-200 dark:border-slate-700 cursor-pointer hover:opacity-90" />` : ''}
+              </div>
+
+              <div class="rounded-xl border border-teal-200/70 dark:border-teal-900/50 bg-teal-50/40 dark:bg-teal-950/20 p-3.5 space-y-2">
+                <div class="flex items-center justify-between">
+                  <span class="text-[11px] font-bold uppercase tracking-wider text-teal-700 dark:text-teal-300">Exemple Résultat d’Anapath</span>
+                  ${ex.anapathText ? `<button type="button" data-copy-ex-anapath="${escapeHtml(ex.id)}" class="text-[11px] font-semibold text-teal-700 dark:text-teal-300 hover:underline">Copier Anapath</button>` : ''}
+                </div>
+                ${ex.anapathText ? `<pre class="text-xs font-mono whitespace-pre-wrap text-slate-700 dark:text-slate-300 max-h-48 overflow-y-auto leading-relaxed">${escapeHtml(ex.anapathText)}</pre>` : '<p class="text-xs text-slate-400 italic">Aucun texte Anapath</p>'}
+                ${ex.anapathImg ? `<img src="${ex.anapathImg}" data-zoom-img="Anapath — ${escapeHtml(ex.title)}" alt="Photo Anapath" class="w-full h-32 object-cover rounded-lg border border-slate-200 dark:border-slate-700 cursor-pointer hover:opacity-90" />` : ''}
+              </div>
+            </div>
+          </div>
+        `).join('');
       }
 
       function escapeHtml(str) {
@@ -3353,8 +3704,23 @@ Pièce adressée en anatomopathologie. Poursuite de l'antibiothérapie selon pro
                   ${steps.map(st => `<span class="px-2 py-0.5 rounded-md bg-emerald-50/70 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 text-[11px] font-medium">✓ ${escapeHtml(st)}</span>`).join('')}
                 </div>
               ` : ''}
-              ${c.technique ? `<div class="mt-3 text-xs bg-slate-50 dark:bg-slate-800/70 rounded-xl px-3.5 py-2.5 text-slate-700 dark:text-slate-200"><span class="font-semibold text-slate-900 dark:text-white">Technique:</span> ${escapeHtml(c.technique)}</div>` : ''}
+              ${(c.patientName || c.patientAge || c.patientAtcd) ? `
+                <div class="mt-2.5 flex flex-wrap items-center gap-2 text-xs bg-blue-50/70 dark:bg-blue-950/30 border border-blue-200/70 dark:border-blue-900/50 rounded-xl px-3 py-2 text-blue-950 dark:text-blue-200">
+                  <span class="font-bold">Patient :</span>
+                  ${c.patientName ? `<span>${escapeHtml(c.patientName)}</span>` : ''}
+                  ${c.patientAge ? `<span class="px-1.5 py-0.5 rounded bg-white/80 dark:bg-slate-800 font-semibold">${escapeHtml(c.patientAge)} ans</span>` : ''}
+                  ${c.patientAtcd ? `<span class="text-slate-600 dark:text-slate-300">· <strong>ATCD :</strong> ${escapeHtml(c.patientAtcd)}</span>` : ''}
+                </div>
+              ` : ''}
+              ${c.technique ? `<div class="mt-3 text-xs bg-slate-50 dark:bg-slate-800/70 rounded-xl px-3.5 py-2.5 text-slate-700 dark:text-slate-200"><span class="font-semibold text-slate-900 dark:text-white">Technique :</span> ${escapeHtml(c.technique)}</div>` : ''}
               ${c.notes ? `<p class="mt-2.5 text-xs text-slate-600 dark:text-slate-400 leading-relaxed">${escapeHtml(c.notes)}</p>` : ''}
+              ${c.anapathText ? `<div class="mt-2.5 text-xs bg-teal-50/70 dark:bg-teal-950/30 border border-teal-200/70 dark:border-teal-900/50 rounded-xl px-3 py-2 text-teal-950 dark:text-teal-200"><strong>Anapath :</strong> ${escapeHtml(c.anapathText)}</div>` : ''}
+              ${(c.croImg || c.anapathImg) ? `
+                <div class="mt-3 flex flex-wrap gap-3">
+                  ${c.croImg ? `<div class="space-y-1"><span class="block text-[10px] font-bold uppercase text-blue-600 dark:text-blue-400">Photo CRO</span><img src="${c.croImg}" data-zoom-img="CRO — ${escapeHtml(c.procedure)}" alt="Photo CRO" class="w-28 h-20 object-cover rounded-lg border border-slate-200 dark:border-slate-700 cursor-pointer hover:opacity-90" /></div>` : ''}
+                  ${c.anapathImg ? `<div class="space-y-1"><span class="block text-[10px] font-bold uppercase text-teal-600 dark:text-teal-400">Photo Anapath</span><img src="${c.anapathImg}" data-zoom-img="Anapath — ${escapeHtml(c.procedure)}" alt="Photo Anapath" class="w-28 h-20 object-cover rounded-lg border border-slate-200 dark:border-slate-700 cursor-pointer hover:opacity-90" /></div>` : ''}
+                </div>
+              ` : ''}
             </div>
           `;
         }).join('');
@@ -4172,6 +4538,7 @@ Include numbered sections: 1. Installation, 2. Trocarts / Voie d'abord, 3. Maté
         renderDashboard();
         renderLogbook();
         renderCroLibrary();
+        renderExamples();
         renderSkills();
         renderLab();
         renderObjectives();
@@ -4200,6 +4567,74 @@ Include numbered sections: 1. Installation, 2. Trocarts / Voie d'abord, 3. Maté
 
         const anatSubBtn = e.target.closest('.anat-sub-btn');
         if (anatSubBtn) { setAnatSubTab(anatSubBtn.getAttribute('data-anat-sub')); return; }
+
+        const croSubBtn = e.target.closest('.cro-sub-btn');
+        if (croSubBtn) { setCroSubTab(croSubBtn.getAttribute('data-cro-sub')); return; }
+
+        const zoomImg = e.target.closest('[data-zoom-img]');
+        if (zoomImg) {
+          openLightbox(zoomImg.getAttribute('data-zoom-img'), zoomImg.getAttribute('src'));
+          return;
+        }
+
+        const useEx = e.target.closest('[data-use-example]');
+        if (useEx) {
+          const ex = (state.examples || []).find(x => x.id === useEx.getAttribute('data-use-example'));
+          if (ex) {
+            setCroSubTab('studio');
+            setAiMode('cro');
+            document.getElementById('ai-surgery-name').value = ex.surgeryType;
+            document.getElementById('ai-output-text').value = ex.croText || '';
+            document.getElementById('ai-output-meta').textContent = `Modèle chargé : ${ex.title} — Adaptez aux détails de votre patient.`;
+            showToast('Modèle CRO chargé dans le Studio');
+          }
+          return;
+        }
+
+        const copyExCro = e.target.closest('[data-copy-ex-cro]');
+        if (copyExCro) {
+          const ex = (state.examples || []).find(x => x.id === copyExCro.getAttribute('data-copy-ex-cro'));
+          if (ex && ex.croText) copyText(ex.croText);
+          return;
+        }
+
+        const copyExAna = e.target.closest('[data-copy-ex-anapath]');
+        if (copyExAna) {
+          const ex = (state.examples || []).find(x => x.id === copyExAna.getAttribute('data-copy-ex-anapath'));
+          if (ex && ex.anapathText) copyText(ex.anapathText);
+          return;
+        }
+
+        const editEx = e.target.closest('[data-edit-example]');
+        if (editEx) {
+          const ex = (state.examples || []).find(x => x.id === editEx.getAttribute('data-edit-example'));
+          if (ex) {
+            document.getElementById('modal-example-title').textContent = 'Modifier l’Exemple CRO & Anapath';
+            document.getElementById('ex-id').value = ex.id;
+            document.getElementById('ex-surgery').value = ex.surgeryType;
+            document.getElementById('ex-title').value = ex.title;
+            document.getElementById('ex-cro-text').value = ex.croText || '';
+            document.getElementById('ex-anapath-text').value = ex.anapathText || '';
+            tempExCroImg = ex.croImg || '';
+            tempExAnapathImg = ex.anapathImg || '';
+            document.getElementById('ex-cro-img-thumb').src = tempExCroImg;
+            document.getElementById('ex-cro-img-preview').classList.toggle('hidden', !tempExCroImg);
+            document.getElementById('ex-anapath-img-thumb').src = tempExAnapathImg;
+            document.getElementById('ex-anapath-img-preview').classList.toggle('hidden', !tempExAnapathImg);
+            openModal('modal-example');
+          }
+          return;
+        }
+
+        const delEx = e.target.closest('[data-delete-example]');
+        if (delEx) {
+          state.examples = (state.examples || []).filter(x => x.id !== delEx.getAttribute('data-delete-example'));
+          saveState();
+          renderExamples();
+          if (window.lucide) lucide.createIcons();
+          showToast('Exemple supprimé');
+          return;
+        }
 
         const quizCard = e.target.closest('.tool-quiz-card');
         if (quizCard && toolsQuizMode) {
@@ -4393,6 +4828,16 @@ Include numbered sections: 1. Installation, 2. Trocarts / Voie d'abord, 3. Maté
             document.getElementById('case-duration').value = c.duration || 60;
             document.getElementById('case-senior').value = c.senior || '';
             document.getElementById('case-anatomy').value = c.anatomyId || '';
+            document.getElementById('case-patient-name').value = c.patientName || '';
+            document.getElementById('case-patient-age').value = c.patientAge || '';
+            document.getElementById('case-patient-atcd').value = c.patientAtcd || '';
+            document.getElementById('case-anapath-text').value = c.anapathText || '';
+            tempCaseCroImg = c.croImg || '';
+            tempCaseAnapathImg = c.anapathImg || '';
+            document.getElementById('case-cro-img-thumb').src = tempCaseCroImg;
+            document.getElementById('case-cro-img-preview').classList.toggle('hidden', !tempCaseCroImg);
+            document.getElementById('case-anapath-img-thumb').src = tempCaseAnapathImg;
+            document.getElementById('case-anapath-img-preview').classList.toggle('hidden', !tempCaseAnapathImg);
             document.getElementById('case-technique').value = c.technique || '';
             document.getElementById('case-notes').value = c.notes || '';
             const steps = Array.isArray(c.steps) ? c.steps : [];
@@ -4571,6 +5016,10 @@ Include numbered sections: 1. Installation, 2. Trocarts / Voie d'abord, 3. Maté
       function openNewCaseModal() {
         document.getElementById('form-case').reset();
         document.getElementById('case-id').value = '';
+        tempCaseCroImg = '';
+        tempCaseAnapathImg = '';
+        document.getElementById('case-cro-img-preview').classList.add('hidden');
+        document.getElementById('case-anapath-img-preview').classList.add('hidden');
         document.getElementById('modal-case-title').textContent = 'Log Surgical Operation';
         document.getElementById('case-date').value = new Date().toISOString().slice(0, 10);
         document.querySelectorAll('.case-step-cb').forEach(cb => { cb.checked = false; });
@@ -4904,6 +5353,12 @@ Include numbered sections: 1. Installation, 2. Trocarts / Voie d'abord, 3. Maté
           duration: Number(document.getElementById('case-duration').value) || 60,
           senior: document.getElementById('case-senior').value.trim(),
           anatomyId: document.getElementById('case-anatomy').value,
+          patientName: document.getElementById('case-patient-name').value.trim(),
+          patientAge: document.getElementById('case-patient-age').value.trim(),
+          patientAtcd: document.getElementById('case-patient-atcd').value.trim(),
+          anapathText: document.getElementById('case-anapath-text').value.trim(),
+          croImg: tempCaseCroImg,
+          anapathImg: tempCaseAnapathImg,
           technique: document.getElementById('case-technique').value.trim(),
           notes: document.getElementById('case-notes').value.trim()
         };
@@ -5078,12 +5533,104 @@ Include numbered sections: 1. Installation, 2. Trocarts / Voie d'abord, 3. Maté
         showToast('All logs cleared — ready for your own cases');
       });
 
+      // Case & Example Photo Upload Listeners (Auto-Compressed JPEG)
+      document.getElementById('case-cro-img-input').addEventListener('change', (e) => {
+        compressImageFile(e.target.files[0], 900, (dataUrl) => {
+          tempCaseCroImg = dataUrl;
+          document.getElementById('case-cro-img-thumb').src = dataUrl;
+          document.getElementById('case-cro-img-preview').classList.remove('hidden');
+        });
+      });
+      document.getElementById('btn-clear-case-cro-img').addEventListener('click', () => {
+        tempCaseCroImg = '';
+        document.getElementById('case-cro-img-input').value = '';
+        document.getElementById('case-cro-img-preview').classList.add('hidden');
+      });
+
+      document.getElementById('case-anapath-img-input').addEventListener('change', (e) => {
+        compressImageFile(e.target.files[0], 900, (dataUrl) => {
+          tempCaseAnapathImg = dataUrl;
+          document.getElementById('case-anapath-img-thumb').src = dataUrl;
+          document.getElementById('case-anapath-img-preview').classList.remove('hidden');
+        });
+      });
+      document.getElementById('btn-clear-case-anapath-img').addEventListener('click', () => {
+        tempCaseAnapathImg = '';
+        document.getElementById('case-anapath-img-input').value = '';
+        document.getElementById('case-anapath-img-preview').classList.add('hidden');
+      });
+
+      document.getElementById('ex-cro-img-input').addEventListener('change', (e) => {
+        compressImageFile(e.target.files[0], 900, (dataUrl) => {
+          tempExCroImg = dataUrl;
+          document.getElementById('ex-cro-img-thumb').src = dataUrl;
+          document.getElementById('ex-cro-img-preview').classList.remove('hidden');
+        });
+      });
+      document.getElementById('btn-clear-ex-cro-img').addEventListener('click', () => {
+        tempExCroImg = '';
+        document.getElementById('ex-cro-img-input').value = '';
+        document.getElementById('ex-cro-img-preview').classList.add('hidden');
+      });
+
+      document.getElementById('ex-anapath-img-input').addEventListener('change', (e) => {
+        compressImageFile(e.target.files[0], 900, (dataUrl) => {
+          tempExAnapathImg = dataUrl;
+          document.getElementById('ex-anapath-img-thumb').src = dataUrl;
+          document.getElementById('ex-anapath-img-preview').classList.remove('hidden');
+        });
+      });
+      document.getElementById('btn-clear-ex-anapath-img').addEventListener('click', () => {
+        tempExAnapathImg = '';
+        document.getElementById('ex-anapath-img-input').value = '';
+        document.getElementById('ex-anapath-img-preview').classList.add('hidden');
+      });
+
+      document.getElementById('btn-new-example').addEventListener('click', () => {
+        document.getElementById('form-example').reset();
+        document.getElementById('ex-id').value = '';
+        tempExCroImg = '';
+        tempExAnapathImg = '';
+        document.getElementById('ex-cro-img-preview').classList.add('hidden');
+        document.getElementById('ex-anapath-img-preview').classList.add('hidden');
+        document.getElementById('modal-example-title').textContent = 'Ajouter un Exemple CRO & Anapath';
+        openModal('modal-example');
+      });
+
+      document.getElementById('form-example').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const id = document.getElementById('ex-id').value || ('ex_' + Date.now());
+        const entry = {
+          id,
+          surgeryType: document.getElementById('ex-surgery').value.trim(),
+          title: document.getElementById('ex-title').value.trim(),
+          croText: document.getElementById('ex-cro-text').value.trim(),
+          anapathText: document.getElementById('ex-anapath-text').value.trim(),
+          croImg: tempExCroImg,
+          anapathImg: tempExAnapathImg
+        };
+        if (!Array.isArray(state.examples)) state.examples = [];
+        const idx = state.examples.findIndex(x => x.id === id);
+        if (idx >= 0) state.examples[idx] = entry;
+        else state.examples.unshift(entry);
+        saveState();
+        closeModal('modal-example');
+        renderExamples();
+        if (window.lucide) lucide.createIcons();
+        showToast('Exemple CRO & Anapath enregistré');
+      });
+
+      ['example-search', 'example-type-filter'].forEach(id => {
+        document.getElementById(id).addEventListener('input', () => { renderExamples(); if (window.lucide) lucide.createIcons(); });
+      });
+
       // Init
       applyTheme();
       applyLang();
       setSkillsSubTab('matrix');
       setObjSubTab('emc');
       setAnatSubTab('atlas');
+      setCroSubTab('studio');
       setAiMode('cro');
       renderAll();
       setTab('dashboard');
